@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.6.0">
+<meta name="app-ver" content="1.7.0">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -916,6 +916,7 @@ function analyze(text, f) {
   if (isoToday() >= NGAY_LUAT_MOI) law.push('Thủ tục tố tụng từ ngày 01/3/2027 thực hiện theo BLTTHS 2026.'); else law.push('Thủ tục tố tụng hiện nay thực hiện theo BLTTHS 2015; từ 01/3/2027 chuyển sang BLTTHS 2026 đối với việc chưa kết thúc.');
   const R0 = {cands, pick, how, views, docs, lessons: lessons.slice(0, 8), clar, law, useNew, toiLessons, toiDocCount};
   try { R0.hp = typeof hpAnalyze === 'function' ? hpAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
+  try { R0.nctn = typeof nctnAnalyze === 'function' ? nctnAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
   try { R0.xl = typeof xlAnalyze === 'function' ? xlAnalyze(R0, f, text, typeof CUR_CT !== 'undefined' ? CUR_CT : null) : null; } catch (e) { console.error(e); }
   return R0;
 }
@@ -948,7 +949,8 @@ function renderResult(R, text, f) {
     h += `</table>`;
   }
   if (R.law.length) h += `<div class="okbox">${R.law.map(esc).join('<br>')}</div>`;
-  if (R.hp) h += hpHTML(R.hp, p);
+  if (R.nctn) h += nctnHTML(R.nctn);
+  if (R.hp) h += hpHTML(R.hp, p) + (R.nctn && R.nctn.nhom && R.nctn.nhom !== 'duoi14' ? '<div class="warnbox small">Số liệu mức đề nghị ở trên chủ yếu là của người thành niên; với người chưa thành niên phải giảm theo Điều 119 Luật Tư pháp người chưa thành niên và ưu tiên hình phạt không phải tù, án treo.</div>' : '');
   if (R.xl) h += xlHTML(R.xl);
   const tt = triThucOf(p.key);
   if (tt) {
@@ -1030,6 +1032,7 @@ function reportDocx() {
   P.push(wP('Cách xác định: ' + R.how, {first: true}));
   for (const l of R.law) P.push(wP('- ' + l, {first: true}));
   if (R.hp && R.hp.n) { P.push(wP('ĐỀ XUẤT KHUNG, KHOẢN VÀ MỨC HÌNH PHẠT (THAM KHẢO ĐỀ NGHỊ CỦA VIỆN KIỂM SÁT TRONG BẢN ÁN)', {b: true, before: 120})); for (const l of hpText(R.hp)) P.push(wP(l, {first: true})); }
+  if (R.nctn) { P.push(wP('NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI (LUẬT TƯ PHÁP NGƯỜI CHƯA THÀNH NIÊN 2024)', {b: true, before: 120})); for (const l of nctnText(R.nctn, false)) P.push(wP('- ' + l, {first: true})); }
   if (R.xl) { P.push(wP('ĐỀ XUẤT XỬ LÝ VỤ ÁN (DỰ THẢO THAM KHẢO)', {b: true, before: 120})); for (const l of xlText(R.xl)) P.push(wP(l, {first: true})); }
   if (LAST.ai) { P.push(wP('Ý KIẾN THAM KHẢO CỦA AI (cần Kiểm sát viên kiểm tra lại)', {b: true, before: 120})); for (const l of LAST.ai.split(/\n+/)) if (l.trim()) P.push(wP(l.replace(/^#+\s*/, '').replace(/\*\*/g, ''), {first: true})); }
   if (LAST.CT) {
@@ -1693,6 +1696,9 @@ function xlAnalyze(R, f, text, CT) {
     if (a != null && x.tienan) { a = Math.round(a * 1.25); b = Math.round(b * 1.3); note.push('có tiền án – cân nhắc tái phạm (điểm h khoản 1 Điều 52) và mức cao hơn'); }
     const giam = (f.flags || []).filter(t => /thành khẩn|ăn năn|bồi thường|khắc phục|tự thú|đầu thú|lần đầu|ít nghiêm trọng/i.test(t));
     if (giam.length >= 2 && a != null && !x.tienan) note.push('có từ hai tình tiết giảm nhẹ – có thể xem xét án treo (Điều 65) nếu mức tù không quá 3 năm');
+    const pn = R.nctn?.per?.find(q => q.name === x.name);
+    if (pn && pn.age < 18) { note.unshift(pn.age < 14 ? 'CHƯA ĐỦ 14 TUỔI – không chịu trách nhiệm hình sự' : `người chưa thành niên ${pn.age} tuổi: xem xét xử lý chuyển hướng trước; nếu xử phạt tù thì ${pn.nhom}; mức thống kê bên cạnh là của người thành niên, phải giảm`); }
+    if (pn && pn.age >= 14 && pn.age < 16 && p?.o.d15) { const kk = H?.kChon; if (!DIEU12_K2.includes(p.o.d15)) note.unshift(`${pn.age} tuổi: tội tại Điều ${p.o.d15} không thuộc khoản 2 Điều 12 BLHS – KHÔNG chịu trách nhiệm hình sự về tội này`); else if (kk && kk <= 2) note.unshift(`${pn.age} tuổi: chỉ chịu TNHS nếu phạm tội rất nghiêm trọng, đặc biệt nghiêm trọng (khoản 2 Điều 12 BLHS) – khoản ${kk} cần kiểm tra mức cao nhất của khung; nếu là tội ít nghiêm trọng, nghiêm trọng thì không chịu TNHS`); }
     return {name: x.name, born: x.born, toi: p ? p.o.name : '', ref: (H?.kChon ? 'khoản ' + H.kChon + ' ' : '') + (p?.o.d15 ? 'Điều ' + p.o.d15 + ' BLHS 2015' : ''), muc: a != null ? 'từ ' + hpFmt(a) + ' đến ' + hpFmt(b) + ' tù' : '', note};
   });
   const vc = xlSentences(text, /(thu giữ|tạm giữ|vật chứng|niêm phong|thu được)/i);
@@ -1725,6 +1731,67 @@ function xlText(X) {
   L.push('3. Biện pháp tư pháp: Điều 47, 48 BLHS.');
   L.push('4. Xử lý vật chứng: Điều 106 BLTTHS.' + (X.vc.length ? ' Vật chứng ghi nhận: ' + X.vc.join(' ') : ''));
   L.push('5. Án phí: 200.000 đồng án phí HSST/bị cáo; án phí DSST có giá ngạch nếu phải bồi thường (NQ 326/2016/UBTVQH14).');
+  return L;
+}
+
+/* ====================== NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI ======================
+   Căn cứ Luật Tư pháp người chưa thành niên số 59/2024/QH15 (sửa đổi bởi Luật 85/2025/QH15, VBHN 107/VBHN-VPQH),
+   có hiệu lực từ 01/01/2026. Toàn văn nằm trong kho (văn bản id "luat-tpnctn"); phần mềm trích từng điều để hiển thị. */
+
+let NCTN_ART = null;
+function nctnArticles() {
+  if (NCTN_ART) return NCTN_ART;
+  const d = (typeof DOCS !== 'undefined' ? DOCS : []).find(x => x.id === 'luat-tpnctn' || (/Tư pháp người chưa thành niên/i.test(x.title || x.name || '') && x.kind === 'luat'));
+  const map = {}; if (!d) return (NCTN_ART = map);
+  const parts = d.text.split(/^(?=Điều \d+\. )/m);
+  for (const p of parts) { const m = p.match(/^Điều (\d+)\. ([^\n]+)/); if (m) map[+m[1]] = {so: +m[1], ten: m[2].trim(), text: p.replace(/\n(Mục \d+|Chương [IVXLC]+|Phần thứ [^\n]+)[\s\S]*$/, '').trim()}; }
+  return (NCTN_ART = map);
+}
+// 5 tội tại khoản 2, 4 Điều 119 và điểm a khoản 1 Điều 38 (BLHS 2015: Đ.123, 141, 142, 144, 248)
+const NCTN_DAC_BIET = [123, 141, 142, 144, 248];
+const NCTN_MA_TUY_K2 = [141, 248, 249, 250, 251, 252]; // điểm a khoản 2 Điều 38
+
+function nctnAnalyze(R, f, text) {
+  const mention = /người chưa thành niên|dưới 18 tuổi|chưa đủ 18 tuổi/i.test(text);
+  const yd = f.date ? +f.date.slice(0, 4) : new Date().getFullYear();
+  const people = (typeof xlPeople === 'function' ? xlPeople(text, typeof CUR_CT !== 'undefined' ? CUR_CT : null) : []).map(p => ({...p, age: p.born ? yd - +String(p.born).slice(-4) : null}));
+  const minors = people.filter(p => p.age != null && p.age < 18);
+  if (!(f.age != null && f.age < 18) && !minors.length && !mention) return null;
+  const age = minors.length ? Math.min(...minors.map(p => p.age)) : f.age; const dieu = R.pick?.o?.d15 || null; const A = nctnArticles();
+  const nhom = age == null ? null : age < 14 ? 'duoi14' : age < 16 ? '14-16' : '16-18';
+  const db = dieu && NCTN_DAC_BIET.includes(dieu);
+  const notes = [];
+  if (nhom === 'duoi14') notes.push(`Người thực hiện ${age} tuổi: chưa đủ tuổi chịu trách nhiệm hình sự (Điều 12 BLHS).`);
+  if (nhom === '14-16' || nhom === '16-18') {
+    notes.push(`Người phạm tội ${age} tuổi (nhóm ${nhom === '14-16' ? 'từ đủ 14 đến dưới 16' : 'từ đủ 16 đến dưới 18'} tuổi) – áp dụng Luật Tư pháp người chưa thành niên. Cần xác định chính xác ngày, tháng, năm sinh tại thời điểm thực hiện hành vi (Điều 25 Luật TPNCTN).`);
+    notes.push('Ưu tiên xem xét biện pháp xử lý chuyển hướng trước khi áp dụng hình phạt (Điều 11, Điều 12 khoản 2); không xử phạt tù chung thân, tử hình; không áp dụng hình phạt bổ sung (Điều 12 khoản 3, 6).');
+    if (nhom === '16-18') notes.push(db ? 'Tội thuộc nhóm tại khoản 2 Điều 119: tù có thời hạn tối đa không quá 3/4 mức cao nhất của khung (khung có chung thân, tử hình: không quá 18 năm).' : 'Mức tù có thời hạn tối đa không quá 3/5 mức cao nhất của khung hình phạt áp dụng (khung có chung thân, tử hình: không quá 15 năm) – khoản 1 Điều 119.');
+    else notes.push(db ? 'Tội thuộc nhóm tại khoản 4 Điều 119: tù có thời hạn tối đa không quá 1/2 mức cao nhất của khung (khung có chung thân, tử hình: không quá 12 năm).' : 'Mức tù có thời hạn tối đa không quá 2/5 mức cao nhất của khung hình phạt áp dụng (khung có chung thân, tử hình: không quá 09 năm) – khoản 3 Điều 119.');
+    if (nhom === '16-18' && dieu && NCTN_MA_TUY_K2.includes(dieu)) notes.push('Lưu ý điểm a khoản 2 Điều 38: người từ đủ 16 đến dưới 18 tuổi phạm tội NGHIÊM TRỌNG về hiếp dâm, sản xuất, tàng trữ, mua bán, vận chuyển, chiếm đoạt chất ma túy thì không được xử lý chuyển hướng.');
+    if (nhom === '14-16' && db) notes.push('Lưu ý điểm a khoản 1 Điều 38: người từ đủ 14 đến dưới 16 tuổi phạm tội rất nghiêm trọng về giết người, hiếp dâm, cưỡng dâm, sản xuất trái phép chất ma túy thì không được xử lý chuyển hướng.');
+    notes.push('Điều kiện xử lý chuyển hướng (Điều 39): có chứng cứ xác định đã thực hiện hành vi; người chưa thành niên thừa nhận; đồng ý bằng văn bản.');
+    notes.push('Án treo: khi xử phạt tù không quá 03 năm, thời gian thử thách từ 01 đến 03 năm (Điều 124). Án đã tuyên khi 14–16 tuổi, hoặc 16–18 tuổi phạm tội ít nghiêm trọng, nghiêm trọng, rất nghiêm trọng do vô ý không tính tái phạm (Điều 12 khoản 7 – kiểm tra nguyên văn).');
+  }
+  const grp = a => a < 14 ? 'chưa đủ 14 tuổi – không chịu TNHS' : a < 16 ? 'từ đủ 14 đến dưới 16 tuổi – tù tối đa ' + (db ? '1/2' : '2/5') + ' mức cao nhất của khung (khoản ' + (db ? 4 : 3) + ' Điều 119)' : a < 18 ? 'từ đủ 16 đến dưới 18 tuổi – tù tối đa ' + (db ? '3/4' : '3/5') + ' mức cao nhất của khung (khoản ' + (db ? 2 : 1) + ' Điều 119)' : 'đã thành niên – áp dụng BLHS như người thành niên';
+  const per = people.filter(p => p.age != null).map(p => ({name: p.name, age: p.age, nhom: grp(p.age), minor: p.age < 18}));
+  if (per.length > 1) notes.unshift('Tuổi từng người tại thời điểm phạm tội (tính theo năm sinh, cần đối chiếu ngày sinh): ' + per.map(p => `${p.name} ${p.age} tuổi – ${p.nhom}`).join('; ') + '.');
+  const can = [11, 12, 36, 37, 38, 39, 115, 117, 118, 119, 121, 124, 127, 128, 129, 130, 135, 138, 144, 148].filter(n => A[n]).map(n => A[n]);
+  return {age, nhom, dieu, db, notes, can, per, coLuat: Object.keys(A).length > 0};
+}
+
+function nctnHTML(N) {
+  if (!N) return '';
+  let h = `<h3>Người chưa thành niên phạm tội – Luật Tư pháp người chưa thành niên 2024</h3>`;
+  h += `<div class="warnbox"><ul class="tight">${N.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+  if (!N.coLuat) return h + `<div class="small muted">Kho chưa có toàn văn Luật Tư pháp người chưa thành niên. Hãy cập nhật kho để xem nguyên văn các điều.</div>`;
+  h += `<div class="small muted" style="margin:6px 0">Nguyên văn các điều cần áp dụng (bấm để mở):</div>`;
+  for (const a of N.can) h += `<details style="margin:3px 0"><summary><b>Điều ${a.so}.</b> ${esc(a.ten)}</summary><div class="quote" style="white-space:pre-wrap">${esc(a.text)}</div></details>`;
+  return h;
+}
+function nctnText(N, full) {
+  if (!N) return [];
+  const L = [...N.notes];
+  if (full) for (const n of [12, 37, 38, 39, 119, 124]) { const a = nctnArticles()[n]; if (a) L.push('--- Luật TPNCTN ' + a.text.slice(0, 2500)); }
   return L;
 }
 
@@ -1780,7 +1847,7 @@ const AI = {
 };
 
 // Ẩn danh: tên bị can (từ cáo trạng / tên riêng viết hoa), số giấy tờ, điện thoại, địa chỉ, biển số
-function anonymize(text, CT) {
+function anonymize(text, CT, refYear) {
   let t = text; const names = new Set();
   for (const b of (CT?.bican || [])) if (b.name) names.add(b.name.trim());
   for (const m of t.matchAll(/\b([A-ZĐ][a-zà-ỹđ]+(?:\s+[A-ZĐ][a-zà-ỹđ]+){1,3})\s*\((?:sinh|SN)/g)) names.add(m[1]);
@@ -1792,7 +1859,7 @@ function anonymize(text, CT) {
   t = t.replace(new RegExp('((?:trú tại|thường trú|tạm trú|cư trú|địa chỉ|HKTT|nơi ở)[:\\s]+)(?:' + unit + ')(?:\\s*,\\s*' + unit + ')*(?=\\s*[,.;\\n)]|\\s+(?:cùng|đã|đang|đến|vào|có|là|bị|thì|và|lén|rủ)\\s|$)', 'gi'), '$1[ĐỊA CHỈ]')
        .replace(/\b\d{9,12}\b/g, '[SỐ GIẤY TỜ]').replace(/\b0\d{2,3}[\s.]?\d{3}[\s.]?\d{3,4}\b/g, '[SỐ ĐIỆN THOẠI]')
        .replace(/\b\d{2}[A-Z]{1,2}\d?[-\s.]?\d{3}\.?\d{2}\b/g, '[BIỂN SỐ]')
-       .replace(/(sinh (?:ngày|năm)\s*)[\d\/]+/gi, '$1[…]');
+       .replace(/sinh (?:ngày|năm)\s*(?:\d{1,2}\/\d{1,2}\/)?(\d{4})/gi, (m, y) => refYear ? `${refYear - +y} tuổi tại thời điểm phạm tội` : 'sinh năm […]');
   return {text: t, map};
 }
 
@@ -1818,6 +1885,7 @@ Khi số liệu trong vụ án chưa đủ, hãy nêu giả định đã dùng. 
   L.push('Tội danh đề xuất: ' + (R.pick ? R.pick.o.name + ' – ' + dieuLabel(R.pick.o, R.useNew) : '(chưa có)'));
   L.push('Các tội được xem xét: ' + R.cands.map(c => c.o.name).join('; '));
   if (R.pick?.q?.notes?.length) L.push('Lưu ý định lượng: ' + R.pick.q.notes.join(' '));
+  if (R.nctn) { L.push('\n=== NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI – BẮT BUỘC áp dụng Luật Tư pháp người chưa thành niên số 59/2024/QH15 (sửa đổi 2025), xem xét xử lý chuyển hướng trước, giảm mức tù theo Điều 119, không hình phạt bổ sung ==='); L.push(...nctnText(R.nctn, true)); }
   if (R.hp && R.hp.n) { L.push('\n=== MỨC HÌNH PHẠT VIỆN KIỂM SÁT ĐỀ NGHỊ TRONG CÁC BẢN ÁN CÙNG ĐIỀU (thống kê từ kho) ==='); L.push(...hpText(R.hp)); L.push('Dùng các số liệu này để đối chiếu khi đề xuất mức hình phạt cho từng bị can.'); }
   L.push('\n=== NGUỒN LIÊN QUAN TRONG KHO (trích) ===');
   for (const {d} of R.docs.slice(0, 6)) {
@@ -1841,7 +1909,7 @@ function bindAI() {
   $('#btnAI').onclick = async () => {
     if (!LAST) return; const c = await AI.load();
     if (!c.key) { alert('Chưa có khóa API. Vào thẻ "Sao lưu & cài đặt" → mục "Hỏi AI" để nhập.'); return; }
-    const an = anonymize(LAST.text, LAST.CT); LAST.anonMap = [...an.map.entries()]; const bican = (LAST.R.xl?.rows || []).map(r => an.map.get(r.name) || r.name); $('#aiPrev').value = aiPrompt(LAST.R, an.text, bican.length ? bican : [...new Set(an.map.values())]);
+    const an = anonymize(LAST.text, LAST.CT, LAST.f?.date ? +LAST.f.date.slice(0, 4) : new Date().getFullYear()); LAST.anonMap = [...an.map.entries()]; const bican = (LAST.R.xl?.rows || []).map(r => an.map.get(r.name) || r.name); $('#aiPrev').value = aiPrompt(LAST.R, an.text, bican.length ? bican : [...new Set(an.map.values())]);
     $('#aiConfirm').checked = false; $('#aiBox').classList.remove('hidden'); $('#aiOut').innerHTML = ''; $('#aiBox').scrollIntoView({behavior: 'smooth'});
   };
   $('#aiSend').onclick = async () => {
