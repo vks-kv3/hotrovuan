@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.5.0">
+<meta name="app-ver" content="1.5.1">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -1695,14 +1695,28 @@ const AI = {
       const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || ('Lỗi ' + r.status));
       return (j.content || []).map(x => x.text || '').join('\n');
     }
-    const call = async m => { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': c.key}, body: JSON.stringify({contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {temperature: 0.2}})}); return {r, j: await r.json()}; };
-    let {r, j} = await call(this.model(c));
-    if (!r.ok) { // mô hình bị ngừng: Google thường gợi ý mô hình thay thế trong thông báo lỗi → tự chuyển và ghi nhớ
-      const sug = ((j.error?.message || '').match(/use (?:models\/)?(gemini-[\w.\-]+)/i) || [])[1];
-      if (sug && sug !== this.model(c)) { ({r, j} = await call(sug)); if (r.ok) { c.model = sug; await this.save(c); } }
+    const call = async m => { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': c.key}, body: JSON.stringify({contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {temperature: 0.2}})}); let j = {}; try { j = await r.json(); } catch {} return {r, j}; };
+    const busy = (r, j) => [429, 500, 502, 503, 504].includes(r.status) || /high demand|overloaded|unavailable|try again/i.test(j.error?.message || '');
+    const wait = ms => new Promise(s => setTimeout(s, ms));
+    const tried = []; let last = null;
+    const queue = [this.model(c), 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash'];
+    for (let qi = 0; qi < queue.length; qi++) {
+      const m = queue[qi]; if (tried.includes(m)) continue; tried.push(m);
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (this.onStatus) this.onStatus(attempt ? `Máy chủ đang bận, thử lại lần ${attempt + 1} (${m})…` : `Đang hỏi ${m}…`);
+        const {r, j} = await call(m); last = {r, j, m};
+        if (r.ok) { return (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('\n'); }
+        if (busy(r, j)) { await wait([2000, 4000][attempt]); continue; }
+        // mô hình bị ngừng: Google thường gợi ý mô hình thay thế trong thông báo lỗi
+        const sug = ((j.error?.message || '').match(/use (?:models\/)?(gemini-[\w.\-]+)/i) || [])[1];
+        if (sug && !tried.includes(sug)) { queue.splice(qi + 1, 0, sug); if (!c.model || c.model === m) { c.model = sug; await this.save(c); } }
+        if (r.status === 400 || r.status === 401 || r.status === 403) throw new Error((j.error?.message || ('Lỗi ' + r.status)) + ' – kiểm tra lại khóa API.');
+        break;
+      }
     }
-    if (!r.ok) throw new Error(j.error?.message || ('Lỗi ' + r.status));
-    return (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('\n');
+    const msg = last?.j?.error?.message || ('Lỗi ' + (last?.r?.status || ''));
+    throw new Error(busy(last.r, last.j) ? 'Máy chủ Gemini đang quá tải (đã thử lại nhiều lần và đổi mô hình). Vui lòng thử lại sau ít phút. Chi tiết: ' + msg : msg);
+
   },
 };
 
@@ -1756,9 +1770,9 @@ function bindAI() {
   };
   $('#aiSend').onclick = async () => {
     if (!$('#aiConfirm').checked) { alert('Hãy đọc lại nội dung sẽ gửi và đánh dấu xác nhận trước.'); return; }
-    const out = $('#aiOut'); out.innerHTML = '<div class="muted">Đang hỏi AI…</div>'; $('#aiSend').disabled = true;
+    const out = $('#aiOut'); out.innerHTML = '<div class="muted" id="aiStat">Đang hỏi AI…</div>'; $('#aiSend').disabled = true; AI.onStatus = s => { const e = $('#aiStat'); if (e) e.textContent = s; };
     try { const ans = await AI.ask($('#aiPrev').value); out.innerHTML = `<div class="warnbox small">Ý kiến của AI chỉ để tham khảo, có thể sai. Kiểm sát viên phải tự kiểm tra căn cứ trước khi sử dụng.</div><div class="aians">${mdLite(ans)}</div>`; LAST.ai = ans; }
-    catch (e) { out.innerHTML = `<div class="warnbox">Không hỏi được AI: ${esc(e.message)}. Kiểm tra kết nối mạng và khóa API.</div>`; }
+    catch (e) { out.innerHTML = `<div class="warnbox">Không hỏi được AI: ${esc(e.message)}. </div>`; }
     finally { $('#aiSend').disabled = false; }
   };
 }
