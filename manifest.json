@@ -1,14 +1,14 @@
 {
  "app": {
-  "ver": "1.4.0",
+  "ver": "1.4.1",
   "file": "app.html",
-  "sha256": "d291990f683f0e15caae9027837d4caf34ef30dff4ef83c996a9fb759bc819b3",
-  "size": 2303086
+  "sha256": "c84afc4fde33acc42234cdac591f9b73d71d2f04b62d560c1989532aa8c1a97b",
+  "size": 2303536
  },
  "kho": {
   "ver": "kv3-kho-2026-12-09-1725",
   "file": "kho.js",
-  "sha256": "7ea3fbf3be4b46f2f1a3d8ef8f559075b34eb6aee818a8c6942a8fad31bda10a",
+  "sha256": "6f6c374e3d5afbc6c90c72be40cbab8cd47e230be841779cbe8192217c0dbcaf",
   "size": 8080349
  },
  "ghichu": "Phần mềm Hỗ trợ giải quyết vụ án hình sự – VKSND khu vực 3 - Quảng Trị"

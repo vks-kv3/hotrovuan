@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.4.0">
+<meta name="app-ver" content="1.4.1">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -213,7 +213,7 @@ ol.tight,ul.tight{margin:4px 0;padding-left:20px}ol.tight li,ul.tight li{margin:
     <div class="muted small">Dùng khóa API của bạn: Google Gemini (tạo miễn phí tại aistudio.google.com) hoặc Anthropic Claude (console.anthropic.com). Khóa được mã hóa bằng mật khẩu phần mềm và chỉ lưu trên máy này.</div>
     <div class="row" style="margin-top:8px">
       <div><label>Nhà cung cấp</label><select id="aiProv"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select></div>
-      <div><label>Mô hình (để trống = mặc định)</label><input id="aiModel" placeholder="gemini-2.5-flash / claude-sonnet-5-5"></div>
+      <div><label>Mô hình (để trống = mặc định)</label><input id="aiModel" placeholder="gemini-3.5-flash-lite / claude-sonnet-5-5"></div>
       <div style="flex:2"><label>Khóa API</label><input type="password" id="aiKey" autocomplete="off"></div>
       <div style="flex:0 0 auto"><button class="b" id="aiSave">Lưu</button> <button class="b3" id="aiDel">Xóa khóa</button></div>
     </div>
@@ -1529,7 +1529,7 @@ const AI = {
   cfg: null,
   async load() { if (this.cfg) return this.cfg; const enc = await DB.get('meta', 'aiCfg'); let c = {provider: 'gemini', model: '', key: ''}; if (enc && Crypt.key) { try { c = await Crypt.dec(enc); } catch {} } this.cfg = c; return c; },
   async save(c) { this.cfg = c; await DB.put('meta', await Crypt.enc(c), 'aiCfg'); },
-  model(c) { return c.model || (c.provider === 'claude' ? 'claude-sonnet-5-5' : 'gemini-2.5-flash'); },
+  model(c) { return c.model || (c.provider === 'claude' ? 'claude-sonnet-5-5' : 'gemini-3.5-flash-lite'); },
   async ask(prompt) {
     const c = await this.load(); if (!c.key) throw new Error('Chưa nhập khóa API trong thẻ Sao lưu & cài đặt.');
     if (c.provider === 'claude') {
@@ -1537,8 +1537,13 @@ const AI = {
       const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || ('Lỗi ' + r.status));
       return (j.content || []).map(x => x.text || '').join('\n');
     }
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(this.model(c)) + ':generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': c.key}, body: JSON.stringify({contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {temperature: 0.2}})});
-    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || ('Lỗi ' + r.status));
+    const call = async m => { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': c.key}, body: JSON.stringify({contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {temperature: 0.2}})}); return {r, j: await r.json()}; };
+    let {r, j} = await call(this.model(c));
+    if (!r.ok) { // mô hình bị ngừng: Google thường gợi ý mô hình thay thế trong thông báo lỗi → tự chuyển và ghi nhớ
+      const sug = ((j.error?.message || '').match(/use (?:models\/)?(gemini-[\w.\-]+)/i) || [])[1];
+      if (sug && sug !== this.model(c)) { ({r, j} = await call(sug)); if (r.ok) { c.model = sug; await this.save(c); } }
+    }
+    if (!r.ok) throw new Error(j.error?.message || ('Lỗi ' + r.status));
     return (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('\n');
   },
 };
