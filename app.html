@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.4.1">
+<meta name="app-ver" content="1.5.0">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -705,7 +705,8 @@ function tagDoc(text, meta) {
   if (meta.date && meta.date >= '2018-01-01' && meta.date < NGAY_LUAT_MOI) for (const d of refs) { const o = DICT.find(x => x.d15 === d); if (o && nt.includes('điều ' + d)) toi.add(o.key); }
   if (meta.group) { const g = keyOf(meta.group); for (const o of DICT) if (g.includes(o.key) || (o.alias && g.includes(o.alias))) toi.add(o.key); }
   const {stances, lessons} = stancesOf(text);
-  return {toi: [...toi], refs, stances, lessons};
+  const hp = typeof extractHP === 'function' ? extractHP(text) : null;
+  return {toi: [...toi], refs, stances, lessons, hp};
 }
 // đọc Bộ luật Hình sự: danh sách "Điều N. Tội …" và nội dung điều
 function parseLaw(text) {
@@ -913,7 +914,9 @@ function analyze(text, f) {
     else { law.push('Hành vi xảy ra trước ngày 01/3/2027: áp dụng BLHS 2015 (sửa đổi 2017, 2025); quy định có lợi của BLHS (sửa đổi) 2026 được áp dụng (khoản 3 Điều 7 BLHS 2015 và Nghị quyết thi hành).'); }
   }
   if (isoToday() >= NGAY_LUAT_MOI) law.push('Thủ tục tố tụng từ ngày 01/3/2027 thực hiện theo BLTTHS 2026.'); else law.push('Thủ tục tố tụng hiện nay thực hiện theo BLTTHS 2015; từ 01/3/2027 chuyển sang BLTTHS 2026 đối với việc chưa kết thúc.');
-  return {cands, pick, how, views, docs, lessons: lessons.slice(0, 8), clar, law, useNew, toiLessons, toiDocCount};
+  const R0 = {cands, pick, how, views, docs, lessons: lessons.slice(0, 8), clar, law, useNew, toiLessons, toiDocCount};
+  try { R0.hp = typeof hpAnalyze === 'function' ? hpAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
+  return R0;
 }
 
 /* ====================== HIỂN THỊ KẾT QUẢ ====================== */
@@ -944,6 +947,7 @@ function renderResult(R, text, f) {
     h += `</table>`;
   }
   if (R.law.length) h += `<div class="okbox">${R.law.map(esc).join('<br>')}</div>`;
+  if (R.hp) h += hpHTML(R.hp, p);
   const tt = triThucOf(p.key);
   if (tt) {
     h += `<h3>Dấu hiệu cần chứng minh – tội “${esc(p.o.name)}”</h3><ul class="tight">${tt.can.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -971,6 +975,7 @@ function renderResult(R, text, f) {
   h += `<div class="warnbox">Kết quả do phần mềm gợi ý trên cơ sở ${DOCS.filter(d => d.approved).length} nguồn đã duyệt và quy tắc đối chiếu tự động. Kiểm sát viên đánh giá toàn diện chứng cứ và quyết định.</div>`;
   el.innerHTML = h;
   el.querySelectorAll('tr[data-doc]').forEach(tr => tr.onclick = () => openDoc(tr.dataset.doc));
+  el.querySelectorAll('a[data-open]').forEach(a => a.onclick = e => { e.preventDefault(); openDoc(a.dataset.open); });
 }
 
 /* ====================== XUẤT WORD (.docx) ====================== */
@@ -1022,6 +1027,7 @@ function reportDocx() {
   for (const n of p.q.notes) P.push(wP('- ' + n, {first: true}));
   P.push(wP('Cách xác định: ' + R.how, {first: true}));
   for (const l of R.law) P.push(wP('- ' + l, {first: true}));
+  if (R.hp && R.hp.n) { P.push(wP('ĐỀ XUẤT KHUNG, KHOẢN VÀ MỨC HÌNH PHẠT (THAM KHẢO ĐỀ NGHỊ CỦA VIỆN KIỂM SÁT TRONG BẢN ÁN)', {b: true, before: 120})); for (const l of hpText(R.hp)) P.push(wP(l, {first: true})); }
   if (LAST.CT) {
     const CT = LAST.CT; P.push(wP('ĐỐI CHIẾU VỚI CÁO TRẠNG' + (CT.so ? ' SỐ ' + CT.so : ''), {b: true, before: 120}));
     for (const b of CT.bican) P.push(wP(`- Bị can ${b.name}${b.born ? ', sinh năm ' + b.born : ''}${b.tienan ? '; tiền án: ' + b.tienan : ''}${b.tiensu ? '; tiền sự: ' + b.tiensu : ''}.`, {first: true}));
@@ -1511,6 +1517,158 @@ function compareCT(CT, R, f) {
   return items;
 }
 
+/* ====================== ĐỀ XUẤT KHUNG, KHOẢN VÀ MỨC HÌNH PHẠT ======================
+   Trích từ bản án (sơ thẩm, phúc thẩm) phần đề nghị của Viện kiểm sát và phần Tòa án tuyên,
+   rồi tổng hợp theo điều, khoản để gợi ý mức đề nghị cho vụ án đang phân tích. */
+
+const HP_PHU = new Set([17, 38, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 65, 90, 91, 98, 100, 101, 102, 103, 104, 106, 107, 32, 35, 36, 39, 41, 42, 46, 106, 135, 136, 331, 332, 333, 355, 356, 357]);
+const HP_SO = {'một': 1, 'hai': 2, 'ba': 3, 'bốn': 4, 'năm': 5, 'sáu': 6, 'bảy': 7, 'tám': 8, 'chín': 9, 'mười': 10};
+
+function hpClean(t) {
+  return t.replace(/\s+/g, ' ')
+    .replace(/đ\s?iểm/g, 'điểm').replace(/k\s?ho\s?ản/g, 'khoản').replace(/Đi\s?ều/g, 'Điều').replace(/th\s?áng/g, 'tháng')
+    .replace(/\(\s*[^()0-9]{1,40}\s*\)/g, ' ').replace(/\s+/g, ' ')
+    .replace(/([A-ZĐ]\d{0,2}?)(0\d)(?=\s*(?:năm|tháng))/g, '$1 $2'); // tên ẩn danh dính số: "T109 năm" → "T1 09 năm"
+}
+// chuyển một cụm "x năm y tháng" → số tháng
+function hpMonths(s) {
+  let m = 0, ok = false;
+  const y = s.match(/(\d+)\s*năm/); if (y) { m += 12 * +y[1]; ok = true; }
+  const t = s.match(/(\d+)\s*tháng/); if (t) { m += +t[1]; ok = true; }
+  return ok ? m : null;
+}
+// đọc các hình phạt trong một đoạn: tù có thời hạn (khoảng hoặc một mức), án treo, phạt tiền, cải tạo không giam giữ, chung thân
+function hpPenalties(seg) {
+  const out = [];
+  const unit = '(?:\\d+\\s*năm(?:\\s*\\d+\\s*tháng)?|\\d+\\s*tháng)';
+  const reRange = new RegExp('từ\\s*(' + unit + '|\\d+)\\s*(?:tù\\s*)?đến\\s*(' + unit + ')\\s*(tù|cải tạo không giam giữ)?([^.;+]{0,80})', 'gi');
+  const used = [];
+  for (const m of seg.matchAll(reRange)) {
+    let a = m[1], b = m[2]; if (/^\d+$/.test(a.trim())) a = a + (/(năm)/.test(b) && !/tháng/.test(b) ? ' năm' : ' tháng');
+    const A = hpMonths(a), B = hpMonths(b); if (A == null || B == null) continue;
+    const before = seg.slice(Math.max(0, m.index - 60), m.index);
+    const cg = /cải tạo không giam giữ/.test(before + m[3]);
+    if (!cg && !/tù/.test((m[3] || '') + (m[4] || '').slice(0, 5)) && !/phạt tù|xử phạt/.test(before)) continue;
+    out.push({t: cg ? 'cg' : 'tu', a: Math.min(A, B), b: Math.max(A, B), treo: /án treo/.test(m[4] || '')}); used.push([m.index, m.index + m[0].length]);
+  }
+  const reOne = new RegExp('(' + unit + ')\\s*(tù|cải tạo không giam giữ)([^.;+]{0,60})', 'gi');
+  for (const m of seg.matchAll(reOne)) {
+    if (used.some(([s, e]) => m.index >= s && m.index < e)) continue;
+    const before = seg.slice(Math.max(0, m.index - 25), m.index); if (/thử thách|thời hạn|chấp hành|đã bị|tạm giam|tạm giữ/.test(before + (m[3] || '').slice(0, 3))) continue;
+    const v = hpMonths(m[1]); if (v == null) continue;
+    out.push({t: m[2] === 'tù' ? 'tu' : 'cg', a: v, b: v, treo: /án treo/.test(m[3] || '')});
+  }
+  for (const m of seg.matchAll(/phạt tiền[^.;+]{0,40}?(?:từ\s*)?([\d.]{5,})\s*đồng(?:\s*đến\s*([\d.]{5,})\s*đồng)?/gi)) {
+    const a = +m[1].replace(/\./g, ''), b = m[2] ? +m[2].replace(/\./g, '') : a; if (a > 0) out.push({t: 'tien', a: Math.min(a, b), b: Math.max(a, b), treo: false});
+  }
+  if (/tù chung thân/.test(seg)) out.push({t: 'ct', a: 0, b: 0, treo: false});
+  return out.filter(p => p.t !== 'tu' && p.t !== 'cg' || (p.b <= 360 && p.a <= p.b)).slice(0, 12);
+}
+function hpRef(seg) {
+  for (const m of seg.matchAll(/(?:(?:các )?điểm ([a-zđ](?:,\s*[a-zđ])*)\s+)?khoản (\d)\s+Điều (\d{3})/g)) {
+    const d = +m[3]; if (HP_PHU.has(d) || d > 425) continue;
+    return {dieu: d, khoan: +m[2], diem: m[1] || ''};
+  }
+  const m = seg.match(/Điều (\d{3})/); if (m && !HP_PHU.has(+m[1])) return {dieu: +m[1], khoan: null, diem: ''};
+  return null;
+}
+function extractHP(text) {
+  if (!/đề nghị/.test(text) || !/(xử phạt|hình phạt)/i.test(text)) return null;
+  const t = hpClean(text);
+  // phần đề nghị của Viện kiểm sát
+  let vseg = '';
+  for (const m of t.matchAll(/(?:Đại diện\s+)?Viện kiểm sát[^.]{0,300}?(?:đề nghị|luận tội)/g)) {
+    const s = t.slice(m.index, m.index + 2500); const cut = s.search(/NHẬN ĐỊNH CỦA|Ý kiến của (?:bị cáo|người bào chữa)|Người bào chữa|Luật sư|Bị cáo nói lời sau cùng|Lời nói sau cùng/i);
+    const seg = cut > 80 ? s.slice(0, cut) : s.slice(0, 1600);
+    if (/(xử phạt|hình phạt|án treo|phạt tiền|cải tạo không giam giữ|\d+\s*(tháng|năm)\s*tù)/.test(seg)) { vseg = seg; break; }
+  }
+  // phần Tòa án tuyên (phần QUYẾT ĐỊNH cuối bản án)
+  let tseg = ''; const qi = t.lastIndexOf('QUYẾT ĐỊNH'); if (qi > t.length * 0.4) tseg = t.slice(qi, qi + 2500);
+  const ref = hpRef(vseg) || hpRef(tseg); if (!ref) return null;
+  const vks = vseg ? hpPenalties(vseg) : [], toa = tseg ? hpPenalties(tseg.slice(0, 1500)) : [];
+  if (!vks.length && !toa.length) return null;
+  const src = vseg + ' ' + tseg.slice(0, 1500);
+  const n51 = (src.match(/điểm[^;.]{0,20}khoản 1 Điều 51/g) || []).length + (/khoản 2 Điều 51/.test(src) ? 1 : 0);
+  return {...ref, vks, toa, d51: /Điều 51/.test(src), d52: /Điều 52/.test(src), d54: /Điều 54/.test(src), d65: /Điều 65|án treo/.test(src), n51, pt: /phúc thẩm/i.test(t.slice(0, 400))};
+}
+
+/* ---------- tổng hợp cho vụ án đang phân tích ---------- */
+function khoanUocTinh(o, f) {
+  if (o.q && f.value != null && typeof khoanTheoGiaTri === 'function') { const k = khoanTheoGiaTri(o, f.value); if (k) return k; }
+  if (o.tl && f.injury != null && f.injury >= 11) { const dk = f.flags.some(x => /hung khí|tổ chức|côn đồ|tái phạm/.test(x)); return f.injury <= 30 ? (dk ? 2 : 1) : f.injury <= 60 ? (dk ? 3 : 2) : (dk ? 4 : 3); }
+  return null;
+}
+const hpFmt = m => m == null ? '' : m >= 12 && m % 12 === 0 ? (m / 12) + ' năm' : m >= 12 ? Math.floor(m / 12) + ' năm ' + (m % 12) + ' tháng' : m + ' tháng';
+const hpMoney = v => v.toLocaleString('vi-VN') + ' đồng';
+function hpLabel(p) {
+  if (!p) return '';
+  if (p.t === 'ct') return 'tù chung thân';
+  if (p.t === 'tien') return 'phạt tiền ' + (p.a === p.b ? hpMoney(p.a) : 'từ ' + hpMoney(p.a) + ' đến ' + hpMoney(p.b));
+  const k = p.t === 'cg' ? ' cải tạo không giam giữ' : ' tù';
+  return (p.a === p.b ? hpFmt(p.a) : 'từ ' + hpFmt(p.a) + ' đến ' + hpFmt(p.b)) + k + (p.treo ? ' cho hưởng án treo' : '');
+}
+const hpMed = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const i = Math.floor(s.length / 2); return s.length % 2 ? s[i] : Math.round((s[i - 1] + s[i]) / 2); };
+
+function hpAnalyze(R, f, text) {
+  const p = R.pick; if (!p || !p.o.d15) return null;
+  const dieu = p.o.d15; const kU = khoanUocTinh(p.o, f);
+  const all = DOCS.filter(d => d.hp && d.hp.dieu === dieu && (d.kind === 'ban_an' || !d.kind));
+  if (!all.length) return {dieu, kU, n: 0};
+  const byK = {}; for (const d of all) { const k = d.hp.khoan || 0; (byK[k] = byK[k] || []).push(d); }
+  const kChon = kU && byK[kU] ? kU : +Object.entries(byK).filter(([k]) => +k).sort((a, b) => b[1].length - a[1].length)[0]?.[0] || null;
+  const pool = kChon ? byK[kChon] : all;
+  // thống kê đề nghị của VKS (hình phạt chính đầu tiên của mỗi bản án)
+  const first = (arr, t) => arr.find(x => x.t === t);
+  const tuA = [], tuB = [], toaTu = [], tien = []; let treoV = 0, nV = 0, treoT = 0, nT = 0, cg = 0;
+  for (const d of pool) {
+    const v = d.hp.vks.find(x => x.t !== 'tien') || d.hp.vks[0];
+    if (v) { nV++; if (v.t === 'tu') { tuA.push(v.a); tuB.push(v.b); if (v.treo) treoV++; } else if (v.t === 'cg') cg++; else if (v.t === 'tien') tien.push(v.a); }
+    const t = d.hp.toa.find(x => x.t !== 'tien') || d.hp.toa[0];
+    if (t) { nT++; if (t.t === 'tu') { toaTu.push(t.a); if (t.treo) treoT++; } }
+  }
+  // vụ tương tự: theo mức liên quan nội dung với vụ đang phân tích
+  const rel = new Map(search(text, 400).map(r => [r.id, r.raw]));
+  const sim = pool.map(d => ({d, s: rel.get(d.id) || 0})).sort((a, b) => b.s - a.s || (b.d.date || '').localeCompare(a.d.date || '')).slice(0, 6);
+  const giam = (f.flags || []).length; // tình tiết phát hiện được (tham khảo)
+  return {dieu, kU, kChon, n: all.length, np: pool.length, byK: Object.fromEntries(Object.entries(byK).map(([k, v]) => [k, v.length])),
+    vks: {n: nV, a: hpMed(tuA), b: hpMed(tuB), min: tuA.length ? Math.min(...tuA) : null, max: tuB.length ? Math.max(...tuB) : null, treo: treoV, ntu: tuA.length, cg, tien: hpMed(tien)},
+    toa: {n: nT, med: hpMed(toaTu), treo: treoT, ntu: toaTu.length}, sim, giam};
+}
+
+function hpHTML(H, p) {
+  if (!H) return '';
+  let h = `<h3>Đề xuất khung, khoản và mức hình phạt (tham khảo đề nghị của Viện kiểm sát trong bản án)</h3>`;
+  if (!H.n) return h + `<div class="muted small">Kho chưa có bản án nào về Điều ${H.dieu} có phần đề nghị của Viện kiểm sát để tham khảo.</div>`;
+  const kTxt = H.kChon ? `khoản ${H.kChon} Điều ${H.dieu}` : `Điều ${H.dieu}`;
+  h += `<div class="verdict" style="background:#f6f9ff">`;
+  h += `<div><b>Khung đề xuất:</b> ${esc(kTxt)} BLHS 2015${H.kU ? ' (ước tính theo giá trị tài sản / tỷ lệ thương tích đã nhập)' : ' (khoản được áp dụng nhiều nhất trong các bản án cùng điều – cần đối chiếu tình tiết định khung của vụ án)'}.</div>`;
+  const V = H.vks;
+  if (V.ntu) {
+    h += `<div style="margin-top:4px"><b>Mức Viện kiểm sát thường đề nghị:</b> từ ${hpFmt(V.a)} đến ${hpFmt(V.b)} tù <span class="muted small">(trung vị của ${V.ntu} bản án; thấp nhất ${hpFmt(V.min)}, cao nhất ${hpFmt(V.max)})</span>.</div>`;
+    if (V.treo) h += `<div>${V.treo}/${V.ntu} trường hợp đề nghị tù cho hưởng án treo – thường khi có từ hai tình tiết giảm nhẹ trở lên, nhân thân tốt, nơi cư trú rõ ràng (Điều 65 BLHS; Nghị quyết 02/2018/NQ-HĐTP, sửa đổi bởi Nghị quyết 01/2022/NQ-HĐTP).</div>`;
+  }
+  if (V.cg) h += `<div>${V.cg} trường hợp đề nghị cải tạo không giam giữ.</div>`;
+  if (V.tien) h += `<div>Phạt tiền (hình phạt chính) thường đề nghị khoảng ${hpMoney(V.tien)}.</div>`;
+  if (H.toa.ntu) h += `<div><b>Tòa án tuyên:</b> trung vị ${hpFmt(H.toa.med)} tù${H.toa.treo ? `; ${H.toa.treo}/${H.toa.ntu} bản án cho hưởng án treo` : ''}.</div>`;
+  const ks = Object.entries(H.byK).filter(([k]) => +k).map(([k, n]) => `khoản ${k}: ${n}`).join('; ');
+  h += `<div class="muted small" style="margin-top:4px">Dữ liệu: ${H.n} bản án về Điều ${H.dieu} có phần đề nghị của Viện kiểm sát${ks ? ' (' + ks + ')' : ''}. Mức cụ thể phải cân nhắc tính chất, mức độ hành vi, nhân thân, tình tiết tăng nặng, giảm nhẹ (Điều 50, 51, 52 BLHS) của từng bị can.</div></div>`;
+  if (H.sim.length) {
+    h += `<table style="margin-top:8px"><tr><th>Bản án tương tự</th><th>Áp dụng</th><th>VKS đề nghị</th><th>Tòa tuyên</th></tr>`;
+    for (const {d} of H.sim) { const x = d.hp; h += `<tr><td class="small"><a href="#" data-open="${d.id}">${esc((d.title || d.name).slice(0, 110))}</a></td><td class="small">${x.diem ? 'điểm ' + esc(x.diem) + ' ' : ''}${x.khoan ? 'khoản ' + x.khoan + ' ' : ''}Điều ${x.dieu}${x.d51 ? '; Đ.51' : ''}${x.d52 ? '; Đ.52' : ''}${x.d54 ? '; Đ.54' : ''}</td><td class="small">${esc(hpLabel(x.vks.find(v => v.t !== 'tien') || x.vks[0]) || '—')}</td><td class="small">${esc(hpLabel(x.toa.find(v => v.t !== 'tien') || x.toa[0]) || '—')}</td></tr>`; }
+    h += `</table>`;
+  }
+  return h;
+}
+function hpText(H) {
+  if (!H || !H.n) return [];
+  const L = []; const V = H.vks;
+  L.push(`Khung đề xuất: ${H.kChon ? 'khoản ' + H.kChon + ' ' : ''}Điều ${H.dieu} BLHS 2015.`);
+  if (V.ntu) L.push(`Mức Viện kiểm sát thường đề nghị: từ ${hpFmt(V.a)} đến ${hpFmt(V.b)} tù (trung vị ${V.ntu} bản án; thấp nhất ${hpFmt(V.min)}, cao nhất ${hpFmt(V.max)})${V.treo ? '; ' + V.treo + '/' + V.ntu + ' trường hợp đề nghị cho hưởng án treo' : ''}.`);
+  if (H.toa.ntu) L.push(`Tòa án tuyên: trung vị ${hpFmt(H.toa.med)} tù${H.toa.treo ? '; ' + H.toa.treo + '/' + H.toa.ntu + ' bản án cho hưởng án treo' : ''}.`);
+  for (const {d} of H.sim.slice(0, 5)) L.push(`- ${(d.title || d.name).slice(0, 140)}: VKS đề nghị ${hpLabel(d.hp.vks.find(v => v.t !== 'tien') || d.hp.vks[0]) || '—'}; Tòa tuyên ${hpLabel(d.hp.toa.find(v => v.t !== 'tien') || d.hp.toa[0]) || '—'}.`);
+  return L;
+}
+
 /* ====================== BẢN CÓ KẾT NỐI MẠNG ======================
    - Kho kiến thức tải qua bộ cài (kho.js, mã hóa AES-GCM bằng mã kho của đơn vị trong khoa.js).
    - Hỏi AI: chỉ gửi khi người dùng bấm, sau khi xem và xác nhận nội dung đã ẩn danh. */
@@ -1572,6 +1730,7 @@ function aiPrompt(R, anonText) {
   L.push('Tội danh đề xuất: ' + (R.pick ? R.pick.o.name + ' – ' + dieuLabel(R.pick.o, R.useNew) : '(chưa có)'));
   L.push('Các tội được xem xét: ' + R.cands.map(c => c.o.name).join('; '));
   L.push('Cách xác định: ' + R.how);
+  if (R.hp && R.hp.n) { L.push('\n=== MỨC HÌNH PHẠT VIỆN KIỂM SÁT ĐỀ NGHỊ TRONG CÁC BẢN ÁN CÙNG ĐIỀU (thống kê từ kho) ==='); L.push(...hpText(R.hp)); L.push('Hãy đề xuất khung, khoản và mức hình phạt Viện kiểm sát nên đề nghị cho vụ việc này, có so sánh với các bản án trên.'); }
   L.push('\n=== NGUỒN LIÊN QUAN TRONG KHO (trích) ===');
   for (const {d} of R.docs.slice(0, 8)) {
     const st = (d.stances || []).slice(0, 2).map(s => (s.pol > 0 ? '[ủng hộ] ' : '[không ủng hộ] ') + (dictByKey(s.key)?.name || s.key) + ': ' + (s.sent || '').slice(0, 300)).join('\n  ');
