@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.7.0">
+<meta name="app-ver" content="1.7.1">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -10,7 +10,8 @@
 <style>
 :root{--navy:#1d3557;--navy2:#24446e;--red:#b3261e;--bg:#f3f5f8;--card:#fff;--line:#d9dee7;--muted:#5b6574;--ok:#1b7f3b;--warn:#a15c00;--sel:#e8eef7}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:14.5px;color:#1c2430;background:var(--bg)}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;color:#1c2430;background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,.verdict .t{font-family:"Segoe UI Variable Display","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.1px}
 header{background:var(--navy);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px}
 header .logo{width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #f1c40f}
 header h1{font-size:17px;margin:0;letter-spacing:.3px}
@@ -22,12 +23,13 @@ nav button.on{color:#fff;border-bottom-color:#f1c40f;font-weight:600}
 main{padding:18px 22px;max-width:1280px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:16px}
 .card h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
-.card h3{font-size:14.5px;margin:14px 0 6px;color:var(--navy)}
+.card h3{font-size:15.5px;margin:18px 0 8px;color:var(--navy);padding-bottom:4px;border-bottom:1px solid #e3e8f0}
+.card h4{font-size:14.5px;margin:12px 0 4px;color:var(--navy2)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .row>div{flex:1;min-width:160px}
 label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
 input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;padding:7px 9px;border:1px solid #c3cad6;border-radius:5px;font:inherit;background:#fff}
-textarea{min-height:190px;resize:vertical;line-height:1.5}
+textarea{min-height:190px;resize:vertical;line-height:1.55;font-family:"Times New Roman",Times,serif;font-size:15.5px}
 button.b{background:var(--navy);color:#fff;border:0;border-radius:5px;padding:8px 14px;font:inherit;cursor:pointer}
 button.b:hover{background:#2a4d7f}
 button.b2{background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:5px;padding:7px 13px;font:inherit;cursor:pointer}
@@ -43,7 +45,14 @@ tr.click:hover{background:var(--sel);cursor:pointer}
 .hidden{display:none!important}
 .bar{height:8px;background:#e5e9f0;border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--navy);width:0}
 .score{display:inline-block;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
-.quote{border-left:3px solid #9fb3cf;background:#f6f8fb;padding:6px 10px;margin:6px 0;font-size:13.5px;line-height:1.5}
+.quote{border-left:3px solid #9fb3cf;background:#f6f8fb;padding:8px 12px;margin:6px 0;font-family:"Times New Roman",Times,serif;font-size:15.5px;line-height:1.6}
+.aians{font-family:"Times New Roman",Times,serif;font-size:16.5px;line-height:1.7;color:#111;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 26px;margin-top:8px;text-align:justify}
+.aians h4{font-family:"Times New Roman",Times,serif;font-size:17px;font-weight:700;color:var(--navy);margin:16px 0 6px;text-transform:none}
+.aians h5{font-family:"Times New Roman",Times,serif;font-size:16.5px;font-weight:700;margin:12px 0 4px}
+.aians .li{padding-left:22px;text-indent:-14px;margin:2px 0}
+.aians .li2{padding-left:40px;text-indent:-14px;margin:2px 0}
+.aians hr{border:0;border-top:1px solid #d5dbe5;margin:12px 0}
+.aians p{margin:4px 0}
 .quote mark{background:#fff0a8}
 .verdict{border:2px solid var(--navy);border-radius:8px;padding:12px 14px;background:#f5f8fc}
 .verdict .t{font-size:16.5px;font-weight:700;color:var(--navy)}
@@ -54,7 +63,7 @@ tr.click:hover{background:var(--sel);cursor:pointer}
 #lock h2{margin:0 0 4px;color:var(--navy);font-size:18px}
 #modal{position:fixed;inset:0;background:rgba(10,20,40,.45);display:flex;align-items:flex-start;justify-content:center;z-index:40;overflow:auto;padding:30px 10px}
 #modal .box{background:#fff;border-radius:10px;padding:18px 22px;width:960px;max-width:96vw}
-.doctext{white-space:pre-wrap;font-size:13.5px;line-height:1.55;max-height:46vh;overflow:auto;border:1px solid var(--line);padding:10px;border-radius:6px;background:#fbfcfd}
+.doctext{white-space:pre-wrap;font-family:"Times New Roman",Times,serif;font-size:15.5px;line-height:1.6;max-height:46vh;overflow:auto;border:1px solid var(--line);padding:10px;border-radius:6px;background:#fbfcfd}
 .flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .right{margin-left:auto}
 .small{font-size:12.5px}
@@ -1685,7 +1694,9 @@ function xlPeople(text, CT) {
   for (const b of (CT?.bican || [])) if (b.name) P.push({name: b.name.trim(), born: b.born || '', tienan: !!(b.tienan && !/không/i.test(b.tienan))});
   if (!P.length) {
     const seen = new Set();
-    for (const m of text.matchAll(/(?:bị can|bị cáo|đối tượng)?\s*([A-ZĐ][a-zà-ỹđ]+(?:\s+[A-ZĐ][a-zà-ỹđ]+){1,3})\s*\((?:sinh|SN)[^)]*?(\d{4})?\)/g)) { const n = m[1].trim(); if (!seen.has(n)) { seen.add(n); P.push({name: n, born: m[2] || '', tienan: false}); } }
+    const re = /(\p{Lu}\p{Ll}+(?:[ \t]+\p{Lu}\p{Ll}+){1,3})\s*(?:\(|,)\s*(?:sinh(?: ngày| năm)?|SN|năm sinh)\s*:?\s*((?:\d{1,2}[\/.-]\d{1,2}[\/.-])?\d{4})/gu;
+    for (const m of text.matchAll(re)) { const n = m[1].trim(); if (!seen.has(n)) { seen.add(n); const d = m[2].match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); P.push({name: n, born: d ? d[3] : m[2], dob: d ? `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}` : '', tienan: false}); } }
+    for (const m of text.matchAll(/(\p{Lu}\p{Ll}+(?:[ \t]+\p{Lu}\p{Ll}+){1,3})\s*\((\d{1,2})\s*tuổi/gu)) { const n = m[1].trim(); if (!seen.has(n)) { seen.add(n); P.push({name: n, born: '', ageTxt: +m[2], tienan: false}); } }
   }
   return P.slice(0, 15);
 }
@@ -1752,9 +1763,11 @@ const NCTN_DAC_BIET = [123, 141, 142, 144, 248];
 const NCTN_MA_TUY_K2 = [141, 248, 249, 250, 251, 252]; // điểm a khoản 2 Điều 38
 
 function nctnAnalyze(R, f, text) {
-  const mention = /người chưa thành niên|dưới 18 tuổi|chưa đủ 18 tuổi/i.test(text);
+  const mention = /người chưa thành niên|dưới 18 tuổi|chưa đủ 18 tuổi|\b1[4-7] tuổi\b/i.test(text);
   const yd = f.date ? +f.date.slice(0, 4) : new Date().getFullYear();
-  const people = (typeof xlPeople === 'function' ? xlPeople(text, typeof CUR_CT !== 'undefined' ? CUR_CT : null) : []).map(p => ({...p, age: p.born ? yd - +String(p.born).slice(-4) : null}));
+  const od = f.date || '';
+  const ageAt = p => { if (p.ageTxt != null) return p.ageTxt; if (p.dob && od) { const [y, m, d] = p.dob.split('-').map(Number), [Y, M, D] = od.split('-').map(Number); return Y - y - ((M < m || (M === m && D < d)) ? 1 : 0); } return p.born ? yd - +String(p.born).slice(-4) : null; };
+  const people = (typeof xlPeople === 'function' ? xlPeople(text, typeof CUR_CT !== 'undefined' ? CUR_CT : null) : []).map(p => ({...p, age: ageAt(p)}));
   const minors = people.filter(p => p.age != null && p.age < 18);
   if (!(f.age != null && f.age < 18) && !minors.length && !mention) return null;
   const age = minors.length ? Math.min(...minors.map(p => p.age)) : f.age; const dieu = R.pick?.o?.d15 || null; const A = nctnArticles();
@@ -1847,13 +1860,27 @@ const AI = {
 };
 
 // Ẩn danh: tên bị can (từ cáo trạng / tên riêng viết hoa), số giấy tờ, điện thoại, địa chỉ, biển số
+const HO_VN = 'Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Võ|Đặng|Bùi|Đỗ|Hồ|Ngô|Dương|Lý|Đàm|Trịnh|Đinh|Lâm|Mai|Tô|Hà|Cao|Lương|Tạ|Đoàn|Tưởng|Lưu|Trương|Thái|Châu|Quách|Kiều|Lại|Chu|Phùng|Tôn|Thân|Mạc|Nghiêm|Giang|Triệu|Doãn|Hứa|Kim|La|Lò|Lục|Ông|Quan|Tăng|Thạch|Từ|Vương|Vi|Bạch|Cù|Đào|Đồng|Ninh|Phí|Uông|Khúc|Lã|Lộc|Mạnh|Nông|Sầm|Tiêu|Trịnh|Văn|Âu|Hàn|Diệp|Đậu|Lò';
+const NAME_W = '\\p{Lu}\\p{Ll}+';
+const NOT_NAME = /^(Khoảng|Người|Khi|Tại|Sau|Trước|Ngày|Lúc|Quán|Công|Cơ|Viện|Tòa|Ủy|Hội|Bộ|Luật|Điều|Khoản|Điểm|Thôn|Xã|Huyện|Tỉnh|Phường|Quận|Đường|Cầu|Chợ|Trường|Bệnh|Ngân|Nhà|Cửa|Các|Những|Theo|Do|Vì|Nhưng|Còn|Rồi|Thì|Cùng|Đến|Trong|Ngoài)$/;
 function anonymize(text, CT, refYear) {
   let t = text; const names = new Set();
   for (const b of (CT?.bican || [])) if (b.name) names.add(b.name.trim());
-  for (const m of t.matchAll(/\b([A-ZĐ][a-zà-ỹđ]+(?:\s+[A-ZĐ][a-zà-ỹđ]+){1,3})\s*\((?:sinh|SN)/g)) names.add(m[1]);
-  for (const m of t.matchAll(/(?:anh|chị|ông|bà|cháu|em|bị can|bị cáo|bị hại|đối tượng)\s+([A-ZĐ][a-zà-ỹđ]+(?:\s+[A-ZĐ][a-zà-ỹđ]+){1,3})/g)) names.add(m[1]);
-  let i = 0; const map = new Map();
-  for (const n of [...names].sort((a, b) => b.length - a.length)) { if (n.split(/\s+/).length < 2) continue; const tag = '[NGƯỜI ' + String.fromCharCode(65 + (i++ % 26)) + ']'; map.set(n, tag); t = t.split(n).join(tag); const last = n.split(/\s+/).pop(); if (last.length > 1) t = t.replace(new RegExp('(?<![\\p{L}])' + last + '(?![\\p{L}])', 'gu'), tag); }
+  // họ tên: bắt đầu bằng họ người Việt, 2–4 chữ viết hoa, không vượt qua xuống dòng
+  const reName = new RegExp('(?<![\\p{L}])((?:' + HO_VN + ')(?:[ \\t]+' + NAME_W + '){1,3})(?![\\p{L}])', 'gu');
+  const ctxBefore = /(tỉnh|huyện|xã|thành phố|TP\.?|phường|quận|thôn|xóm|đường|quán|cửa hàng|công ty|doanh nghiệp|trường|bệnh viện|chợ|cầu|sông|núi|thị xã|thị trấn|khu phố)\s*$/i;
+  for (const m of t.matchAll(reName)) {
+    let n = m[1]; const ws = n.split(/[ \t]+/); while (ws.length > 2 && NOT_NAME.test(ws[ws.length - 1])) ws.pop(); n = ws.join(' ');
+    if (ws.length < 2 || ws.slice(1).some(w => NOT_NAME.test(w))) continue;
+    if (ctxBefore.test(t.slice(Math.max(0, m.index - 25), m.index))) continue;
+    names.add(n);
+  }
+  let i = 0; const map = new Map(); const full = [...names].sort((a, b) => b.length - a.length);
+  for (const n of full) { if (n.split(/\s+/).length < 2 || map.has(n)) continue; const tag = '[NGƯỜI ' + (i < 26 ? String.fromCharCode(65 + i) : 'Z' + (i - 25)) + ']'; i++; map.set(n, tag); }
+  for (const [n, tag] of map) t = t.split(n).join(tag);
+  // tên gọi tắt (chữ cuối) chỉ thay khi không trùng giữa các người và không phải từ thông dụng
+  const lastCount = {}; for (const n of map.keys()) { const l = n.split(/\s+/).pop(); lastCount[l] = (lastCount[l] || 0) + 1; }
+  for (const [n, tag] of map) { const l = n.split(/\s+/).pop(); if (l.length > 1 && lastCount[l] === 1 && !NOT_NAME.test(l)) t = t.replace(new RegExp('(?<![\\p{L}\\[])(?<!(?:xã|thôn|xóm|huyện|tỉnh|phường|quận|đường|quán|thị trấn|thành phố|miền|phía|hướng|Thanh|Bắc|Đông|Tây)[ \\t])' + l + '(?![\\p{L}\\]])(?![ \\t]+\\p{Lu})', 'gu'), tag); }
   const AU = '(?:số nhà|số|thôn|xóm|bản|làng|tổ dân phố|TDP|tổ|khu phố|khối|ấp|khu|đường|phố|phường|xã|thị trấn|huyện|quận|thị xã|thành phố|TP\\.?|tỉnh)';
   const unit = AU + '\\s+[^,.;\\n()]{1,40}?';
   t = t.replace(new RegExp('((?:trú tại|thường trú|tạm trú|cư trú|địa chỉ|HKTT|nơi ở)[:\\s]+)(?:' + unit + ')(?:\\s*,\\s*' + unit + ')*(?=\\s*[,.;\\n)]|\\s+(?:cùng|đã|đang|đến|vào|có|là|bị|thì|và|lén|rủ)\\s|$)', 'gi'), '$1[ĐỊA CHỈ]')
@@ -1867,12 +1894,13 @@ function aiPrompt(R, anonText, people) {
   const L = [];
   L.push('Bạn là Kiểm sát viên giàu kinh nghiệm của Viện kiểm sát nhân dân Việt Nam. Hãy dự thảo phần ĐỀ XUẤT HƯỚNG XỬ LÝ cho vụ án hình sự dưới đây, áp dụng Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017, 2025), Bộ luật Tố tụng hình sự 2015 và Nghị quyết 326/2016/UBTVQH14; nếu hành vi xét xử từ 01/3/2027 hoặc Bộ luật Hình sự 2026 có lợi hơn cho người phạm tội thì nêu rõ.');
   L.push('Tên người trong vụ án đã được thay bằng ký hiệu như [NGƯỜI A], [NGƯỜI B]; giữ nguyên các ký hiệu này khi trả lời.');
+  L.push('Yêu cầu trình bày: chỉ viết tiếng Việt chuẩn, đúng chính tả, không dùng ký tự Trung Quốc, không dùng công thức LaTeX; dùng tiêu đề và gạch đầu dòng đơn giản. Không coi việc "chưa đủ 18 tuổi" là tình tiết giảm nhẹ theo Điều 51 BLHS.');
   L.push(`BẮT BUỘC trả lời đúng bố cục sau, ngắn gọn, cụ thể, không bỏ mục nào:
 I. TRÁCH NHIỆM HÌNH SỰ – lập riêng cho TỪNG bị can (${people.length ? people.join(', ') : 'mỗi người thực hiện hành vi'}), mỗi người gồm:
   1. Vai trò trong vụ án (chủ mưu, cầm đầu, thực hành, giúp sức, xúi giục…).
   2. Tội danh: "Tên tội" – điểm …, khoản …, Điều … BLHS (nêu rõ chữ cái điểm nếu có tình tiết định khung).
   3. Tình tiết giảm nhẹ: liệt kê theo từng điểm khoản 1 và khoản 2 Điều 51; tình tiết tăng nặng: từng điểm khoản 1 Điều 52 (ghi "không có" nếu không có).
-  4. Điều luật áp dụng khác: Điều 17, 58 (đồng phạm), Điều 38, 54, 65, 91… nếu có.
+  4. Điều luật áp dụng khác: Điều 17, 58 (đồng phạm), Điều 38, 50, 54, 65 BLHS… nếu có; với người dưới 18 tuổi viện dẫn các điều của Luật Tư pháp người chưa thành niên (không viện dẫn Điều 90–107 BLHS).
   5. MỨC ĐỀ NGHỊ: "từ … đến … tháng/năm tù" (hoặc cải tạo không giam giữ, phạt tiền từ … đến … đồng); có cho hưởng án treo không, thời gian thử thách; hình phạt bổ sung (nếu có). Phải ghi số cụ thể, không được để trống.
 II. TRÁCH NHIỆM DÂN SỰ – ai phải bồi thường cho ai, bao nhiêu, đã khắc phục bao nhiêu, bồi thường liên đới hay riêng; căn cứ Điều 48 BLHS, Điều 584–590 BLDS 2015.
 III. BIỆN PHÁP TƯ PHÁP – Điều 46, 47, 48 BLHS: tịch thu, trả lại, buộc bồi thường… (cụ thể từng khoản tiền, tài sản).
@@ -1885,7 +1913,9 @@ Khi số liệu trong vụ án chưa đủ, hãy nêu giả định đã dùng. 
   L.push('Tội danh đề xuất: ' + (R.pick ? R.pick.o.name + ' – ' + dieuLabel(R.pick.o, R.useNew) : '(chưa có)'));
   L.push('Các tội được xem xét: ' + R.cands.map(c => c.o.name).join('; '));
   if (R.pick?.q?.notes?.length) L.push('Lưu ý định lượng: ' + R.pick.q.notes.join(' '));
-  if (R.nctn) { L.push('\n=== NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI – BẮT BUỘC áp dụng Luật Tư pháp người chưa thành niên số 59/2024/QH15 (sửa đổi 2025), xem xét xử lý chuyển hướng trước, giảm mức tù theo Điều 119, không hình phạt bổ sung ==='); L.push(...nctnText(R.nctn, true)); }
+  if (R.nctn) { L.push('\n=== NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI – BẮT BUỘC áp dụng Luật Tư pháp người chưa thành niên số 59/2024/QH15 (sửa đổi bởi Luật 85/2025/QH15), có hiệu lực từ 01/01/2026 ===');
+    L.push('Từ 01/01/2026, việc xử lý chuyển hướng, hình phạt, án treo, xóa án tích… đối với người dưới 18 tuổi phạm tội thực hiện theo Luật Tư pháp người chưa thành niên; KHÔNG viện dẫn các Điều 90–107 (Chương XII) BLHS 2015 cũ (Điều 91, 94, 101…) mà viện dẫn điều tương ứng của Luật Tư pháp người chưa thành niên (Điều 11, 12, 37, 38, 39, 115, 119, 124, 127…). Với mỗi bị can dưới 18 tuổi phải nêu: có được xử lý chuyển hướng không (Điều 37, 38, 39) và biện pháp cụ thể (Điều 36); nếu xử phạt thì mức tù tối đa theo Điều 119 (ghi rõ phép tính từ mức cao nhất của khung), có cho hưởng án treo theo Điều 124 không; không áp dụng hình phạt bổ sung (khoản 6 Điều 12); án phí xem xét miễn theo Nghị quyết 326/2016/UBTVQH14. Người từ đủ 14 đến dưới 16 tuổi chỉ chịu TNHS về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc khoản 2 Điều 12 BLHS.');
+    L.push(...nctnText(R.nctn, true)); }
   if (R.hp && R.hp.n) { L.push('\n=== MỨC HÌNH PHẠT VIỆN KIỂM SÁT ĐỀ NGHỊ TRONG CÁC BẢN ÁN CÙNG ĐIỀU (thống kê từ kho) ==='); L.push(...hpText(R.hp)); L.push('Dùng các số liệu này để đối chiếu khi đề xuất mức hình phạt cho từng bị can.'); }
   L.push('\n=== NGUỒN LIÊN QUAN TRONG KHO (trích) ===');
   for (const {d} of R.docs.slice(0, 6)) {
@@ -1896,9 +1926,29 @@ Khi số liệu trong vụ án chưa đủ, hãy nêu giả định đã dùng. 
   return L.join('\n');
 }
 // trả tên thật vào câu trả lời (chỉ trên máy, AI không biết tên thật)
-function deanonymize(s, map) { let t = s; for (const [name, tag] of map || []) t = t.split(tag).join(name); return t; }
+function deanonymize(s, map) { let t = s; for (const [name, tag] of (map || []).slice().sort((a, b) => b[1].length - a[1].length)) { t = t.split(tag).join(name); const bare = tag.slice(1, -1); t = t.replace(new RegExp('(?<![\\p{L}])' + bare + '(?![\\p{L}\\d])', 'gu'), name); } return t; }
+// làm sạch câu trả lời AI: bỏ ký tự Trung Quốc lẫn vào, ký hiệu LaTeX
+function cleanAI(s) {
+  return s.replace(/giảm\s*[\u3400-\u9FFF\uF900-\uFAFF]+/g, 'giảm nhẹ').replace(/[\u3400-\u9FFF\uF900-\uFAFF\u3000-\u303F]+/g, '')
+    .replace(/\$\s*\\(?:right|long)arrow\s*\$/g, '→').replace(/\\rightarrow/g, '→').replace(/\$\s*\\(?:leq|le)\s*\$/g, '≤').replace(/\$\s*\\(?:geq|ge)\s*\$/g, '≥').replace(/\$([^$\n]{1,40})\$/g, '$1');
+}
 
-function mdLite(s) { return esc(s).replace(/^### (.*)$/gm, '<h4>$1</h4>').replace(/^## (.*)$/gm, '<h4>$1</h4>').replace(/^# (.*)$/gm, '<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[-*] (.*)$/gm, '• $1').replace(/\n/g, '<br>'); }
+function mdLite(s) {
+  const out = [];
+  for (let line of esc(s).split('\n')) {
+    let l = line.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+    const raw = line.trim();
+    if (!raw) { out.push(''); continue; }
+    if (/^-{3,}$/.test(raw)) { out.push('<hr>'); continue; }
+    let m;
+    if ((m = l.match(/^\s*#{1,3}\s+(.*)$/))) { out.push('<h4>' + m[1] + '</h4>'); continue; }
+    if ((m = l.match(/^\s*#{4,6}\s+(.*)$/))) { out.push('<h5>' + m[1] + '</h5>'); continue; }
+    if ((m = l.match(/^(\s{2,}|\t)\s*[-*•]\s+(.*)$/))) { out.push('<div class="li2">◦ ' + m[2] + '</div>'); continue; }
+    if ((m = l.match(/^\s*[-*•]\s+(.*)$/))) { out.push('<div class="li">• ' + m[1] + '</div>'); continue; }
+    out.push('<p>' + l + '</p>');
+  }
+  return out.join('\n').replace(/\n{2,}/g, '\n');
+}
 
 function bindAI() {
   const s = $('#aiSave'); if (!s) return;
@@ -1915,7 +1965,7 @@ function bindAI() {
   $('#aiSend').onclick = async () => {
     if (!$('#aiConfirm').checked) { alert('Hãy đọc lại nội dung sẽ gửi và đánh dấu xác nhận trước.'); return; }
     const out = $('#aiOut'); out.innerHTML = '<div class="muted" id="aiStat">Đang hỏi AI…</div>'; $('#aiSend').disabled = true; AI.onStatus = s => { const e = $('#aiStat'); if (e) e.textContent = s; };
-    try { const ans = deanonymize(await AI.ask($('#aiPrev').value), LAST.anonMap); out.innerHTML = `<div class="warnbox small">Ý kiến của AI chỉ để tham khảo, có thể sai. Kiểm sát viên phải tự kiểm tra căn cứ trước khi sử dụng.</div><div class="aians">${mdLite(ans)}</div>`; LAST.ai = ans; }
+    try { const ans = cleanAI(deanonymize(await AI.ask($('#aiPrev').value), LAST.anonMap)); out.innerHTML = `<div class="warnbox small">Ý kiến của AI chỉ để tham khảo, có thể sai. Kiểm sát viên phải tự kiểm tra căn cứ trước khi sử dụng.</div><div class="aians">${mdLite(ans)}</div>`; LAST.ai = ans; }
     catch (e) { out.innerHTML = `<div class="warnbox">Không hỏi được AI: ${esc(e.message)}. </div>`; }
     finally { $('#aiSend').disabled = false; }
   };
