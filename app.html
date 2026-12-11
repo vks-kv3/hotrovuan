@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.7.1">
+<meta name="app-ver" content="1.8.0">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -830,6 +830,39 @@ const PHAN_BIET = [
   [[323,173,174],'Tiêu thụ tài sản do người khác phạm tội mà có: người tiêu thụ biết rõ tài sản do phạm tội mà có và không hứa hẹn trước; có hứa hẹn trước thì là đồng phạm.'],
   [[141,142,145],'Xác định chính xác độ tuổi của bị hại tại thời điểm xảy ra hành vi (giấy khai sinh, sổ hộ khẩu, giám định độ tuổi nếu cần) và yếu tố trái ý muốn.'],
 ];
+/* Quy tắc theo dấu hiệu hành vi (bổ sung cho chấm điểm từ khóa):
+   - Gây rối trật tự công cộng: nhiều dấu hiệu tụ tập, rượt đuổi, la hét, gây hoảng sợ, ách tắc… mà không có thương tích → ưu tiên Điều 318.
+   - Dao có tính sát thương cao (CV 01/TANDTC-PC ngày 05/01/2026; Luật 42/2024/QH15; TT 75/2024/TT-BCA): từ 01/01/2025 là vũ khí quân dụng → xem xét thêm Điều 304. */
+function hanhViRules(text, f, cands) {
+  const t = text.toLowerCase(); const out = {cands, how: '', law: [], extra: []};
+  const byD = d => DICT.find(o => o.d15 === d);
+  const mkC = (o, total) => ({o, key: o.key, sK: 0, sB: 0, total, hit: [], q: checkQuant(o, f)});
+  const injury = f.injury != null || /tỷ lệ tổn thương|tổn thương cơ thể|\d+\s*%|thương tích \d|bị thương|gây thương tích cho|nhập viện|tử vong|chết/.test(t);
+  const sig = [/rượt đuổi|truy đuổi/, /hò hét|la hét|chửi bới|chửi nhau|thách thức|khiêu khích/, /đánh nhau|ẩu đả|hỗn chiến|xô xát/, /hoảng sợ|hoảng loạn|náo loạn|mất an ninh|mất trật tự/, /ách tắc|ùn tắc|cản trở giao thông|tắc đường/, /tụ tập|huy động|kéo đến|gọi thêm người|kéo quân|nhóm của|hai nhóm/, /nơi công cộng|trên đường|tuyến đường|quán|chợ|trước cổng|khu dân cư|đường liên thôn|quốc lộ/, /chém vào xe|đập phá|ném đá|ném vỏ chai|vỏ chai bia/].filter(r => r.test(t)).length;
+  const o318 = byD(318), o134 = byD(134);
+  if (sig >= 3 && o318) {
+    const top = Math.max(0.1, ...out.cands.map(c => c.total));
+    let c = out.cands.find(c => c.key === o318.key); if (!c) { c = mkC(o318, 0); out.cands.push(c); }
+    c.total = Math.max(c.total, top * 1.15); c.hit = [...new Set([...(c.hit || []), 'dấu hiệu gây rối (' + sig + ' nhóm)'])];
+    if (!injury && o134) { const k = out.cands.find(c => c.key === o134.key); if (k) k.total *= 0.4; }
+    out.cands.sort((a, b) => b.total - a.total);
+    if (!injury) out.force = o318.key;
+    out.how = `Nội dung vụ việc có ${sig} nhóm dấu hiệu của hành vi gây rối nơi công cộng (tụ tập, rượt đuổi, la hét, gây hoảng sợ, ách tắc giao thông…)${injury ? '' : ' và không có hậu quả thương tích'} nên ưu tiên tội "Gây rối trật tự công cộng".`;
+  }
+  const dao = /(dao (tự chế|có tính sát thương cao|bầu|quắm|phay|nhọn|sắc|rựa|găm|dài|có chiều dài|tông|lam)|mã tấu|kiếm|dao[^.]{0,30}\d+[,.]?\d*\s*cm)/.test(t);
+  const dung = /(chém|đâm|mang theo|cầm theo|cầm|chuẩn bị|đi lấy|giắt|vung)[^.]{0,40}(dao|mã tấu|kiếm)|(dao|mã tấu|kiếm)[^.]{0,40}(chém|đâm|vung)/.test(t);
+  const o304 = byD(304);
+  if (dao && dung && o304 && !(f.date && f.date < '2025-01-01')) {
+    let why;
+    if (f.injury != null && f.injury >= 11) why = 'Gây thương tích từ 11% trở lên bằng dao có tính sát thương cao: truy cứu 02 tội – Điều 304 và tội xâm phạm tính mạng, sức khỏe tương ứng (Điều 134, hoặc Điều 123 nếu đủ yếu tố giết người); nếu là Điều 134 thì không áp dụng tình tiết "dùng vũ khí" để định khung.';
+    else if (f.injury != null) why = 'Gây thương tích dưới 11% bằng dao có tính sát thương cao (không có tình tiết định tội khác của khoản 1 Điều 134): truy cứu tội tại Điều 304, không truy cứu khoản 1 Điều 134; người bị thương là nguyên đơn dân sự; bồi thường, khắc phục được hưởng điểm b khoản 1 Điều 51.';
+    else why = 'Sử dụng hoặc chuẩn bị dao có tính sát thương cao nhằm xâm phạm tính mạng, sức khỏe người khác: xem xét truy cứu tội tại Điều 304 (cùng tội phạm tương ứng nếu có); chuẩn bị dao để gây thương tích thì truy cứu Điều 304, không truy cứu khoản 6 Điều 134.';
+    out.extra.push({o: o304, d: 304, why: why + ' Cần trưng cầu giám định/xác định dao thuộc Phụ lục 05 Thông tư 75/2024/TT-BCA.'});
+    out.law.push('Công văn 01/TANDTC-PC ngày 05/01/2026: từ 01/01/2025, dao sắc, dao nhọn thuộc danh mục dao có tính sát thương cao (Phụ lục 05 Thông tư 75/2024/TT-BCA) sử dụng để xâm phạm tính mạng, sức khỏe là vũ khí quân dụng (Luật 42/2024/QH15). ' + why);
+  }
+  if (/thuốc lá (điếu )?(nhập lậu|ngoại nhập lậu)/.test(t)) out.law.push('Công văn 01/TANDTC-PC ngày 05/01/2026: thuốc lá điếu nhập lậu là hàng cấm – buôn bán truy cứu Điều 190, tàng trữ, vận chuyển truy cứu Điều 191 BLHS nếu đủ yếu tố cấu thành.');
+  return out;
+}
 function goodLesson(ns) {
   if (ns.length < 80 || /[:：]\s*$/.test(ns)) return false;
   if (/^(trên đây|để rút kinh nghiệm|viện kiểm sát nhân dân tối cao thông báo|nơi nhận|thông báo để)/.test(ns)) return false;
@@ -866,6 +899,7 @@ function analyze(text, f) {
   let cands = [...keys].map(k => { const o = dictByKey(k); if (!o) return null; const sK = (kw[k]?.s || 0) / mk, sB = Math.max(0, kb[k] || 0) / mb; return {o, key: k, sK, sB, total: 0.55 * sK + 0.45 * sB, hit: kw[k]?.hit || []}; }).filter(Boolean);
   for (const c of cands) { c.q = checkQuant(c.o, f); if (!c.q.ok) c.total *= 0.6; }
   cands.sort((a, b) => b.total - a.total); cands = cands.filter(c => c.total > 0.06).slice(0, 6);
+  const hv = hanhViRules(text, f, cands); cands = hv.cands;
   // 4. quan điểm theo thứ bậc nguồn, cùng cấp theo số đông, bằng nhau theo văn bản mới hơn
   const topKeys = cands.filter(c => c.total >= (cands[0]?.total || 0) * 0.25).slice(0, 4).map(c => c.key);
   const views = [];
@@ -923,7 +957,10 @@ function analyze(text, f) {
     else { law.push('Hành vi xảy ra trước ngày 01/3/2027: áp dụng BLHS 2015 (sửa đổi 2017, 2025); quy định có lợi của BLHS (sửa đổi) 2026 được áp dụng (khoản 3 Điều 7 BLHS 2015 và Nghị quyết thi hành).'); }
   }
   if (isoToday() >= NGAY_LUAT_MOI) law.push('Thủ tục tố tụng từ ngày 01/3/2027 thực hiện theo BLTTHS 2026.'); else law.push('Thủ tục tố tụng hiện nay thực hiện theo BLTTHS 2015; từ 01/3/2027 chuyển sang BLTTHS 2026 đối với việc chưa kết thúc.');
-  const R0 = {cands, pick, how, views, docs, lessons: lessons.slice(0, 8), clar, law, useNew, toiLessons, toiDocCount};
+  if (hv.force) { const c = cands.find(c => c.key === hv.force); if (c && pick?.key !== c.key) { how = (pick ? `Nguồn tham khảo nghiêng về tội ${pick.o.name}, nhưng ` : '') + 'không có hậu quả thương tích nên không đủ yếu tố tội xâm phạm sức khỏe. '; pick = c; } }
+  if (hv.how) how = hv.how + ' ' + how;
+  for (const n of hv.law) law.push(n);
+  const R0 = {cands, pick, how, views, docs, lessons: lessons.slice(0, 8), clar, law, useNew, toiLessons, toiDocCount, extra: hv.extra};
   try { R0.hp = typeof hpAnalyze === 'function' ? hpAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
   try { R0.nctn = typeof nctnAnalyze === 'function' ? nctnAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
   try { R0.xl = typeof xlAnalyze === 'function' ? xlAnalyze(R0, f, text, typeof CUR_CT !== 'undefined' ? CUR_CT : null) : null; } catch (e) { console.error(e); }
@@ -957,6 +994,7 @@ function renderResult(R, text, f) {
     for (const it of R.ct) h += `<tr><td><span class="pill ${it.level === 'ok' ? 'ok' : it.level === 'no' ? 'no' : 'w'}">${it.level === 'ok' ? 'Phù hợp' : it.level === 'no' ? 'Khác đề xuất' : 'Cần kiểm tra'}</span> ${esc(it.name)}</td><td class="small">${esc(it.ref)}</td><td class="small">${it.notes.map(esc).join('<br>')}</td></tr>`;
     h += `</table>`;
   }
+  if (R.extra && R.extra.length) h += `<div class="warnbox"><b>Tội danh cần xem xét truy cứu thêm:</b>${R.extra.map(e => `<div style="margin-top:4px">• <b>${esc(e.o.name)}</b> (Điều ${e.d} BLHS) – ${esc(e.why)}</div>`).join('')}</div>`;
   if (R.law.length) h += `<div class="okbox">${R.law.map(esc).join('<br>')}</div>`;
   if (R.nctn) h += nctnHTML(R.nctn);
   if (R.hp) h += hpHTML(R.hp, p) + (R.nctn && R.nctn.nhom && R.nctn.nhom !== 'duoi14' ? '<div class="warnbox small">Số liệu mức đề nghị ở trên chủ yếu là của người thành niên; với người chưa thành niên phải giảm theo Điều 119 Luật Tư pháp người chưa thành niên và ưu tiên hình phạt không phải tù, án treo.</div>' : '');
@@ -1710,7 +1748,8 @@ function xlAnalyze(R, f, text, CT) {
     const pn = R.nctn?.per?.find(q => q.name === x.name);
     if (pn && pn.age < 18) { note.unshift(pn.age < 14 ? 'CHƯA ĐỦ 14 TUỔI – không chịu trách nhiệm hình sự' : `người chưa thành niên ${pn.age} tuổi: xem xét xử lý chuyển hướng trước; nếu xử phạt tù thì ${pn.nhom}; mức thống kê bên cạnh là của người thành niên, phải giảm`); }
     if (pn && pn.age >= 14 && pn.age < 16 && p?.o.d15) { const kk = H?.kChon; if (!DIEU12_K2.includes(p.o.d15)) note.unshift(`${pn.age} tuổi: tội tại Điều ${p.o.d15} không thuộc khoản 2 Điều 12 BLHS – KHÔNG chịu trách nhiệm hình sự về tội này`); else if (kk && kk <= 2) note.unshift(`${pn.age} tuổi: chỉ chịu TNHS nếu phạm tội rất nghiêm trọng, đặc biệt nghiêm trọng (khoản 2 Điều 12 BLHS) – khoản ${kk} cần kiểm tra mức cao nhất của khung; nếu là tội ít nghiêm trọng, nghiêm trọng thì không chịu TNHS`); }
-    return {name: x.name, born: x.born, toi: p ? p.o.name : '', ref: (H?.kChon ? 'khoản ' + H.kChon + ' ' : '') + (p?.o.d15 ? 'Điều ' + p.o.d15 + ' BLHS 2015' : ''), muc: a != null ? 'từ ' + hpFmt(a) + ' đến ' + hpFmt(b) + ' tù' : '', note};
+    const ex = (R.extra || []).map(e => e.o.name + ' (Điều ' + e.d + ' – nếu người này sử dụng/chuẩn bị dao có tính sát thương cao)');
+    return {name: x.name, born: x.born, toi: (p ? p.o.name : '') + (ex.length ? '; xem xét thêm: ' + ex.join('; ') : ''), ref: (H?.kChon ? 'khoản ' + H.kChon + ' ' : '') + (p?.o.d15 ? 'Điều ' + p.o.d15 + ' BLHS 2015' : ''), muc: a != null ? 'từ ' + hpFmt(a) + ' đến ' + hpFmt(b) + ' tù' : '', note};
   });
   const vc = xlSentences(text, /(thu giữ|tạm giữ|vật chứng|niêm phong|thu được)/i);
   const ds = xlSentences(text, /(bồi thường|khắc phục|thiệt hại|yêu cầu|đã trả lại|đã nhận lại|chi phí)/i);
@@ -1912,6 +1951,8 @@ Khi số liệu trong vụ án chưa đủ, hãy nêu giả định đã dùng. 
   L.push('\n=== KẾT QUẢ PHÂN TÍCH CỦA PHẦN MỀM (tham khảo) ===');
   L.push('Tội danh đề xuất: ' + (R.pick ? R.pick.o.name + ' – ' + dieuLabel(R.pick.o, R.useNew) : '(chưa có)'));
   L.push('Các tội được xem xét: ' + R.cands.map(c => c.o.name).join('; '));
+  if (R.extra && R.extra.length) L.push('Tội danh cần xem xét truy cứu thêm (theo Công văn 01/TANDTC-PC ngày 05/01/2026): ' + R.extra.map(e => e.o.name + ' – Điều ' + e.d + ': ' + e.why).join(' | ') + ' Với từng bị can, xác định ai trực tiếp sử dụng, mang theo hoặc chuẩn bị dao để truy cứu thêm tội này.');
+  if (R.law && R.law.length) L.push('Lưu ý áp dụng pháp luật: ' + R.law.join(' | '));
   if (R.pick?.q?.notes?.length) L.push('Lưu ý định lượng: ' + R.pick.q.notes.join(' '));
   if (R.nctn) { L.push('\n=== NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI – BẮT BUỘC áp dụng Luật Tư pháp người chưa thành niên số 59/2024/QH15 (sửa đổi bởi Luật 85/2025/QH15), có hiệu lực từ 01/01/2026 ===');
     L.push('Từ 01/01/2026, việc xử lý chuyển hướng, hình phạt, án treo, xóa án tích… đối với người dưới 18 tuổi phạm tội thực hiện theo Luật Tư pháp người chưa thành niên; KHÔNG viện dẫn các Điều 90–107 (Chương XII) BLHS 2015 cũ (Điều 91, 94, 101…) mà viện dẫn điều tương ứng của Luật Tư pháp người chưa thành niên (Điều 11, 12, 37, 38, 39, 115, 119, 124, 127…). Với mỗi bị can dưới 18 tuổi phải nêu: có được xử lý chuyển hướng không (Điều 37, 38, 39) và biện pháp cụ thể (Điều 36); nếu xử phạt thì mức tù tối đa theo Điều 119 (ghi rõ phép tính từ mức cao nhất của khung), có cho hưởng án treo theo Điều 124 không; không áp dụng hình phạt bổ sung (khoản 6 Điều 12); án phí xem xét miễn theo Nghị quyết 326/2016/UBTVQH14. Người từ đủ 14 đến dưới 16 tuổi chỉ chịu TNHS về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc khoản 2 Điều 12 BLHS.');
