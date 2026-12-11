@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.8.1">
+<meta name="app-ver" content="1.9.0">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -101,6 +101,7 @@ ol.tight,ul.tight{margin:4px 0;padding-left:20px}ol.tight li,ul.tight li{margin:
   <button data-t="phantich" class="on">Phân tích vụ án</button>
   <button data-t="kho">Kho nguồn</button>
   <button data-t="toidanh">Tội danh</button>
+  <button data-t="kynang">Kỹ năng AI</button>
   <button data-t="daluu">Vụ án đã lưu</button>
   <button data-t="caidat">Sao lưu &amp; cài đặt</button>
   <button data-t="huongdan">Hướng dẫn</button>
@@ -149,6 +150,7 @@ ol.tight,ul.tight{margin:4px 0;padding-left:20px}ol.tight li,ul.tight li{margin:
       <h3 style="margin-top:0">Hỏi AI (cần kết nối mạng)</h3>
       <div class="warnbox small">Nội dung dưới đây sẽ được gửi tới máy chủ AI ở nước ngoài. Phần mềm đã tự thay tên người, số giấy tờ, số điện thoại, địa chỉ, biển số bằng ký hiệu; bạn đọc lại và sửa thêm nếu còn thông tin nhận dạng. <b>Không gửi tài liệu, thông tin thuộc bí mật nhà nước, bí mật điều tra.</b></div>
       <textarea id="aiPrev" style="width:100%;min-height:220px;font-size:13px"></textarea>
+      <div id="aiKN" class="small" style="margin:6px 0"></div>
       <label class="small"><input type="checkbox" id="aiConfirm"> Tôi đã kiểm tra: nội dung đã ẩn danh và không chứa bí mật nhà nước, bí mật điều tra.</label>
       <div class="flex" style="margin-top:8px"><button class="b" id="aiSend">Gửi cho AI</button></div>
       <div id="aiOut" style="margin-top:10px"></div>
@@ -188,6 +190,16 @@ ol.tight,ul.tight{margin:4px 0;padding-left:20px}ol.tight li,ul.tight li{margin:
 </section>
 
 <!-- ĐÃ LƯU -->
+<section id="t-kynang" class="hidden">
+  <div class="card">
+    <h2>Kỹ năng AI – cho AI đọc toàn bộ kho và tự học theo từng tội danh</h2>
+    <div class="muted small">AI đọc lần lượt tất cả văn bản trong kho liên quan đến từng tội danh (thông báo rút kinh nghiệm, án lệ, Nghị quyết, giải đáp, giám đốc thẩm, bản án), rồi tổng hợp thành <b>bộ kỹ năng</b>: dấu hiệu cần chứng minh, ranh giới với tội khác, định khung, quan điểm đã thống nhất (theo thứ bậc nguồn và đa số), sai sót hay gặp, thực tiễn hình phạt, xử lý vật chứng, danh mục kiểm tra. Bộ kỹ năng lưu trên máy và được gửi kèm mỗi lần <b>Hỏi AI</b> về tội đó, mỗi ý đều ghi văn bản nguồn. Việc học chỉ gửi văn bản trong kho, không gửi nội dung vụ án.</div>
+    <div class="flex" style="margin-top:10px"><button class="b" id="knAll">Học toàn bộ kho</button><button class="b3" id="knStop">Tạm dừng</button><button class="b2" id="knExport">Xuất bộ kỹ năng</button><button class="b2" id="knImport">Nhập bộ kỹ năng</button><input type="file" id="knFile" class="hidden" accept=".json"><span class="right small" id="knSum"></span></div>
+    <div id="knStat" class="small" style="margin-top:8px;color:#1d4e89"></div>
+  </div>
+  <div class="card hidden" id="knView"></div>
+  <div class="card"><div id="knList"></div></div>
+</section>
 <section id="t-daluu" class="hidden">
   <div class="card"><h2>Vụ án đã lưu (mã hóa bằng mật khẩu)</h2><div id="caseList"></div></div>
 </section>
@@ -1283,6 +1295,7 @@ function bindUI() {
   $('#btnExtract').onclick = () => { const t = $('#caseText').value.trim(); if (t.length < 30) return alert('Nội dung vụ việc quá ngắn'); setFacts(extractFacts(t)); $('#factCard').scrollIntoView({behavior: 'smooth'}); };
   $('#btnAnalyze').onclick = runAnalyze;
   if (typeof bindAI === 'function') bindAI();
+  if (typeof bindKN === 'function') bindKN();
   $('#btnReport').onclick = reportDocx;
   $('#btnSaveCase').onclick = async () => { if (!LAST) return; const title = $('#caseTitle').value.trim() || 'Vụ việc ' + new Date().toLocaleString('vi-VN'); const data = await Crypt.enc({title, stage: LAST.stage, text: LAST.text, facts: LAST.f, ct: LAST.CT || null, pickName: LAST.R.pick?.o.name || '', savedAt: Date.now()}); await DB.put('cases', {id: LAST.caseId || (LAST.caseId = uid()), data}); alert('Đã lưu (mã hóa) vụ án: ' + title); };
   $('#btnBackupKB').onclick = async () => { const docs = await DB.all('docs'); const lawDicts = await DB.get('meta', 'lawDicts'); download(`Sao lưu kho nguồn ${todayStr()}.json`, JSON.stringify({app: 'hotro-vuan-kv3', type: 'kho', ver: 1, docs, lawDicts}), 'application/json'); };
@@ -1334,6 +1347,8 @@ async function loadSeed() {
   const batch = [];
   for (const d of S.docs) { if (removed.has(d.id)) continue; const o = have.get(d.id); if (o && !o.builtin) continue; d.approved = true; d.builtin = true; batch.push(d); if (o) DOCS.splice(DOCS.indexOf(o), 1, d); else DOCS.push(d); n++; }
   if (DB.putMany) await DB.putMany('docs', batch); else for (const d of batch) await DB.put('docs', d);
+  // bộ kỹ năng AI dùng chung (nếu kho có kèm)
+  for (const s of S.skills || []) { const old = await DB.get('meta', 'kn:' + s.key); if (!old || (s.at || 0) > (old.at || 0)) await DB.put('meta', s, 'kn:' + s.key); }
   await DB.put('meta', S.ver, 'seedVer'); if (n) console.log('Đã nạp', n, 'nguồn tích hợp');
 }
 async function start() {
@@ -1982,10 +1997,12 @@ function anonymize(text, CT, refYear) {
 }
 
 let ANON_MAP = new Map();
+let KN_TEXT = '';
 function anonLine(s) { let t = s; for (const [n, tag] of [...ANON_MAP].sort((a, b) => b[0].length - a[0].length)) t = t.split(n).join(tag); return t; }
 function aiPrompt(R, anonText, people) {
   const L = [];
   L.push('Bạn là Kiểm sát viên giàu kinh nghiệm của Viện kiểm sát nhân dân Việt Nam. Hãy dự thảo phần ĐỀ XUẤT HƯỚNG XỬ LÝ cho vụ án hình sự dưới đây, áp dụng Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017, 2025), Bộ luật Tố tụng hình sự 2015 và Nghị quyết 326/2016/UBTVQH14; nếu hành vi xét xử từ 01/3/2027 hoặc Bộ luật Hình sự 2026 có lợi hơn cho người phạm tội thì nêu rõ.');
+  L.push('Khi đưa ra ý kiến, ưu tiên dựa vào BỘ KỸ NĂNG ĐÃ HỌC và các nguồn trong kho được cung cấp; với mỗi ý quan trọng (tội danh, khung, mức đề nghị, xử lý vật chứng) ghi văn bản căn cứ trong ngoặc vuông.');
   L.push('Tên người trong vụ án đã được thay bằng ký hiệu như [NGƯỜI A], [NGƯỜI B]; giữ nguyên các ký hiệu này khi trả lời.');
   L.push('Yêu cầu trình bày: chỉ viết tiếng Việt chuẩn, đúng chính tả, không dùng ký tự Trung Quốc, không dùng công thức LaTeX; dùng tiêu đề và gạch đầu dòng đơn giản. Không coi việc "chưa đủ 18 tuổi" là tình tiết giảm nhẹ theo Điều 51 BLHS.');
   L.push(`BẮT BUỘC trả lời đúng bố cục sau, ngắn gọn, cụ thể, không bỏ mục nào:
@@ -2015,11 +2032,14 @@ Khi số liệu trong vụ án chưa đủ, hãy nêu giả định đã dùng. 
     L.push('Từ 01/01/2026, việc xử lý chuyển hướng, hình phạt, án treo, xóa án tích… đối với người dưới 18 tuổi phạm tội thực hiện theo Luật Tư pháp người chưa thành niên; KHÔNG viện dẫn các Điều 90–107 (Chương XII) BLHS 2015 cũ (Điều 91, 94, 101…) mà viện dẫn điều tương ứng của Luật Tư pháp người chưa thành niên (Điều 11, 12, 37, 38, 39, 115, 119, 124, 127…). Với mỗi bị can dưới 18 tuổi phải nêu: có được xử lý chuyển hướng không (Điều 37, 38, 39) và biện pháp cụ thể (Điều 36); nếu xử phạt thì mức tù tối đa theo Điều 119 (ghi rõ phép tính từ mức cao nhất của khung), có cho hưởng án treo theo Điều 124 không; không áp dụng hình phạt bổ sung (khoản 6 Điều 12); án phí xem xét miễn theo Nghị quyết 326/2016/UBTVQH14. Người từ đủ 14 đến dưới 16 tuổi chỉ chịu TNHS về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc khoản 2 Điều 12 BLHS.');
     L.push(...nctnText(R.nctn, true)); }
   if (R.hp && R.hp.n) { L.push('\n=== MỨC HÌNH PHẠT VIỆN KIỂM SÁT ĐỀ NGHỊ TRONG CÁC BẢN ÁN CÙNG ĐIỀU (thống kê từ kho) ==='); L.push(...hpText(R.hp)); L.push('Dùng các số liệu này để đối chiếu khi đề xuất mức hình phạt cho từng bị can.'); }
-  L.push('\n=== NGUỒN LIÊN QUAN TRONG KHO (trích) ===');
-  for (const {d} of R.docs.slice(0, 6)) {
+  if (KN_TEXT) { L.push('\n=== BỘ KỸ NĂNG ĐÃ HỌC TỪ TOÀN BỘ KHO (AI đã đọc hết các văn bản về tội này; dùng làm căn cứ chính, viện dẫn văn bản nguồn trong ngoặc vuông khi sử dụng) ===');
+    L.push(KN_TEXT); }
+  L.push('\n=== NGUỒN LIÊN QUAN NHẤT TRONG KHO (trích đoạn) ===');
+  for (const {d} of R.docs.slice(0, 12)) {
     const st = (d.stances || []).slice(0, 2).map(s => (s.pol > 0 ? '[ủng hộ] ' : '[không ủng hộ] ') + (dictByKey(s.key)?.name || s.key) + ': ' + (s.sent || '').slice(0, 250)).join('\n  ');
     const ls = (d.lessons || []).slice(0, 2).map(s => s.slice(0, 250)).join('\n  ');
-    L.push('- ' + (d.title || d.name).slice(0, 180) + (d.so ? ' (số ' + d.so + ')' : '') + ' – ' + (LOAI_NGUON[d.kind] || LOAI_NGUON.khac).ten + (st ? '\n  ' + st : '') + (ls ? '\n  ' + ls : ''));
+    const ex = (typeof knExcerpt === 'function' && R.pick) ? knExcerpt(d, R.pick.o, 1200) : '';
+    L.push('- ' + (d.title || d.name).slice(0, 180) + (d.so ? ' (số ' + d.so + ')' : '') + ' – ' + (LOAI_NGUON[d.kind] || LOAI_NGUON.khac).ten + (st ? '\n  ' + st : '') + (ls ? '\n  ' + ls : '') + (ex ? '\n  Trích: ' + anonLine(ex).replace(/\n/g, ' ') : ''));
   }
   return L.join('\n');
 }
@@ -2057,7 +2077,11 @@ function bindAI() {
   $('#btnAI').onclick = async () => {
     if (!LAST) return; const c = await AI.load();
     if (!c.key) { alert('Chưa có khóa API. Vào thẻ "Sao lưu & cài đặt" → mục "Hỏi AI" để nhập.'); return; }
+    KN_TEXT = ''; let knMiss = [];
+    if (typeof knForPrompt === 'function') { const k = await knForPrompt(LAST.R); KN_TEXT = k.text; knMiss = k.miss; }
     const an = anonymize(LAST.text, LAST.CT, LAST.f?.date ? +LAST.f.date.slice(0, 4) : new Date().getFullYear()); LAST.anonMap = [...an.map.entries()]; ANON_MAP = an.map; const bican = (LAST.R.xl?.rows || []).map(r => an.map.get(r.name) || r.name); $('#aiPrev').value = aiPrompt(LAST.R, an.text, bican.length ? bican : [...new Set(an.map.values())]);
+    const kb = $('#aiKN'); if (kb) { kb.innerHTML = knMiss.length ? `<div class="warnbox">AI chưa học kho về tội <b>${knMiss.map(o => esc(o.name)).join(', ')}</b> (${knMiss.map(o => KN.docsOf(o.key).length).join(', ')} văn bản). Nên cho AI học trước để trả lời sát thực tiễn hơn. <button class="b2" id="aiKNlearn" style="padding:3px 10px">Cho AI học ngay rồi soạn lại</button> <span id="aiKNstat"></span></div>` : (KN_TEXT ? '<span class="pill ok">Đã kèm bộ kỹ năng AI học từ toàn bộ kho</span>' : '');
+      const lb = $('#aiKNlearn'); if (lb) lb.onclick = async () => { lb.disabled = true; const ok = await knRun(knMiss, {silent: true, onStat: s => { const e = $('#aiKNstat'); if (e) e.textContent = s; }}); lb.disabled = false; if (ok) $('#btnAI').click(); }; }
     $('#aiConfirm').checked = false; $('#aiBox').classList.remove('hidden'); $('#aiOut').innerHTML = ''; $('#aiBox').scrollIntoView({behavior: 'smooth'});
   };
   $('#aiSend').onclick = async () => {
@@ -2066,6 +2090,171 @@ function bindAI() {
     try { const ans = cleanAI(deanonymize(await AI.ask($('#aiPrev').value), LAST.anonMap)); const wn = typeof tnhsCheckAI === 'function' ? tnhsCheckAI(LAST.R.tnhs, ans) : []; out.innerHTML = (wn.length ? `<div class="warnbox" style="background:#fdecea;border-color:#e8a29b"><b>Ý kiến AI trái với kết luận về tuổi chịu trách nhiệm hình sự:</b>${wn.map(w => `<div>• ${esc(w)}</div>`).join('')}</div>` : '') + `<div class="warnbox small">Ý kiến của AI chỉ để tham khảo, có thể sai. Kiểm sát viên phải tự kiểm tra căn cứ trước khi sử dụng.</div><div class="aians">${mdLite(ans)}</div>`; LAST.ai = ans; }
     catch (e) { out.innerHTML = `<div class="warnbox">Không hỏi được AI: ${esc(e.message)}. </div>`; }
     finally { $('#aiSend').disabled = false; }
+  };
+}
+
+/* ====================== KỸ NĂNG AI (bản có kết nối mạng) ======================
+   AI đọc toàn bộ văn bản trong kho theo từng tội danh (đọc từng đợt, rồi tổng hợp),
+   rút thành "bộ kỹ năng" của tội đó: dấu hiệu cần chứng minh, ranh giới với tội khác,
+   định khung, quan điểm đã thống nhất, sai sót hay gặp, thực tiễn hình phạt, xử lý vật chứng…
+   Bộ kỹ năng lưu trên máy, được gửi kèm mỗi lần Hỏi AI về tội đó.
+   Chỉ gửi văn bản trong kho (TBRKN, án lệ, giải đáp, bản án đã công bố) – không gửi dữ liệu vụ án. */
+
+const KN = {
+  CHUNK: 60000,          // ký tự mỗi đợt đọc
+  stop: false, busy: false, cache: {},
+  key: k => 'kn:' + k,
+  async get(k) { if (this.cache[k] !== undefined) return this.cache[k]; const v = await DB.get('meta', this.key(k)) || null; this.cache[k] = v; return v; },
+  async put(s) { this.cache[s.key] = s; await DB.put('meta', s, this.key(s.key)); },
+  docsOf(k) { return DOCS.filter(d => d.approved && !d.needsOcr && d.kind !== 'caotrang' && (d.toi || []).includes(k)).sort((a, b) => ((LOAI_NGUON[b.kind] || LOAI_NGUON.khac).cap || 0) - ((LOAI_NGUON[a.kind] || LOAI_NGUON.khac).cap || 0) || String(b.date || '').localeCompare(String(a.date || ''))); },
+  label(d) { const L = (LOAI_NGUON[d.kind] || LOAI_NGUON.khac).ten; return (d.so ? 'số ' + d.so : (d.title || d.name || '').slice(0, 70)) + ' – ' + L + (d.date ? ', ' + fmtDate(d.date) : ''); },
+};
+
+// trích các đoạn có liên quan đến tội danh trong một văn bản (giữ thứ tự gốc)
+function knExcerpt(d, o, cap) {
+  const names = [o.name, o.alias, ...(o.al || [])].filter(Boolean).map(norm);
+  const dieu = new RegExp('điều\\s*(' + [o.d15, o.d26].filter(Boolean).join('|') + ')(?!\\d)', 'i');
+  const KEY = /rút kinh nghiệm|vi phạm|thiếu sót|sai sót|không đúng|chưa đúng|cần phải|phải xác định|nhận định|xét thấy|đề nghị|tuyên|xử phạt|tình tiết|định khung|cấu thành|giám định|định giá|vật chứng|bồi thường|tịch thu|án treo|giảm nhẹ|tăng nặng|hướng dẫn|giải đáp|trả lời|quan điểm|thống nhất|áp dụng/i;
+  const paras = String(d.text || '').split(/\n+/).map(s => s.trim()).filter(s => s.length > 40);
+  const sc = paras.map((p, i) => { const n = norm(p); let s = 0; if (names.some(x => x && n.includes(x))) s += 3; if (dieu.test(p)) s += 3; if (KEY.test(p)) s += 1; if (d.kind === 'ban_an' && /nhận định|xét thấy|quyết định|tuyên bố|xử phạt/i.test(p)) s += 1; return {i, s, p}; });
+  const take = sc.filter(x => x.s >= 2).sort((a, b) => b.s - a.s || a.i - b.i); const pick = []; let len = 0;
+  for (const x of take) { if (len + x.p.length > cap) continue; pick.push(x); len += x.p.length; if (len > cap * 0.95) break; }
+  if (!pick.length) return String(d.text || '').slice(0, Math.min(cap, 1500));
+  return pick.sort((a, b) => a.i - b.i).map(x => x.p).join('\n');
+}
+
+const KN_MUC = `A. Dấu hiệu pháp lý, yếu tố cấu thành cần chứng minh (chủ thể, khách thể, mặt khách quan, lỗi, mục đích)
+B. Ranh giới, phân biệt với tội danh khác và với vi phạm hành chính, quan hệ dân sự
+C. Định khung, khoản: tình tiết định khung, cách tính giá trị tài sản, tỷ lệ tổn thương, số lượng, tái phạm…
+D. Quan điểm áp dụng pháp luật đã được khẳng định (án lệ, Nghị quyết HĐTP, giải đáp, giám đốc thẩm, thông báo rút kinh nghiệm)
+E. Sai sót, vi phạm hay gặp (thu thập chứng cứ, tố tụng, áp dụng pháp luật, định tội, định khung, hình phạt)
+F. Thực tiễn hình phạt: mức Viện kiểm sát đề nghị, mức Tòa tuyên, tình tiết Điều 51, 52 thường áp dụng, điều kiện án treo, hình phạt bổ sung
+G. Trách nhiệm dân sự, xử lý vật chứng, biện pháp tư pháp, án phí
+H. Kinh nghiệm nghiên cứu hồ sơ: những nội dung phải yêu cầu điều tra, làm rõ, tài liệu bắt buộc phải có`;
+
+function knMapPrompt(o, part, nPart, block) {
+  return `Bạn là Kiểm sát viên giàu kinh nghiệm của Viện kiểm sát nhân dân Việt Nam, đang tự học để giải quyết tốt các vụ án về tội "${o.name}" (Điều ${o.d15 || '?'} BLHS 2015${o.d26 && o.d26 !== o.d15 ? ', Điều ' + o.d26 + ' BLHS sửa đổi 2026' : ''}).
+Dưới đây là phần ${part}/${nPart} các trích đoạn văn bản trong kho nghiệp vụ (mỗi văn bản có mã nguồn dạng [S12] và loại văn bản). Hãy ĐỌC KỸ TOÀN BỘ và rút ra những kiến thức, kỹ năng thực tế dùng được khi giải quyết vụ án về tội này, xếp theo các mục:
+${KN_MUC}
+Quy tắc: chỉ dựa vào nội dung các văn bản được cung cấp, không bịa; mỗi ý phải ghi mã nguồn ở cuối, ví dụ [S3][S17]; với bản án, nêu cụ thể tình tiết và mức hình phạt (VD: "chiếm đoạt 12 triệu, có 2 tình tiết giảm nhẹ khoản 1 Điều 51 → VKS đề nghị 9–12 tháng tù, Tòa xử 10 tháng tù [S40]"); gộp các ý trùng nhau; viết tiếng Việt chuẩn, gạch đầu dòng ngắn gọn; mục nào không có thông tin thì ghi "(không có)". Không dùng ký tự Trung Quốc, không dùng LaTeX.
+
+${block}`;
+}
+
+function knReducePrompt(o, notes, nDocs, final) {
+  return `Bạn là Kiểm sát viên giàu kinh nghiệm của Viện kiểm sát nhân dân Việt Nam. Dưới đây là các ghi chép đã rút ra khi đọc ${nDocs} văn bản trong kho nghiệp vụ về tội "${o.name}" (Điều ${o.d15 || '?'} BLHS). Hãy TỔNG HỢP thành ${final ? 'BỘ KỸ NĂNG hoàn chỉnh' : 'một bản ghi chép gộp'} về tội này theo đúng các mục:
+${KN_MUC}
+Quy tắc tổng hợp:
+- Gộp ý trùng, giữ nguyên mã nguồn [S..] của tất cả văn bản ủng hộ ý đó; không bịa thêm, không bỏ sót ý có giá trị thực tiễn.
+- Khi các nguồn có quan điểm khác nhau: ưu tiên theo thứ bậc Luật > Nghị quyết HĐTP, TTLT > Án lệ > Giải đáp của TANDTC > Quyết định giám đốc thẩm của TANDTC > Công văn hướng dẫn của VKSNDTC > Giám đốc thẩm cấp cao > Thông báo rút kinh nghiệm > Bản án; cùng thứ bậc thì theo quan điểm của đa số, ghi rõ "(đa số)" và nêu quan điểm còn lại.
+- Mục F phải có số liệu cụ thể (mức thấp nhất, phổ biến, cao nhất theo từng khoản nếu có).
+${final ? '- Cuối cùng thêm mục "I. Danh mục kiểm tra nhanh khi giải quyết vụ án về tội này" gồm 8–15 câu hỏi kiểm tra.\n- Trình bày rõ ràng, gạch đầu dòng, tiếng Việt chuẩn, không dùng ký tự Trung Quốc, không dùng LaTeX. Độ dài vừa đủ (khoảng 2.000–5.000 từ).' : '- Viết cô đọng, gạch đầu dòng.'}
+
+${notes}`;
+}
+
+async function knLearn(o, onStat) {
+  const docs = KN.docsOf(o.key); if (!docs.length) throw new Error('Kho chưa có văn bản về tội này.');
+  const refs = {}; const blocks = [];
+  docs.forEach((d, i) => { const code = 'S' + (i + 1); refs[code] = {id: d.id, label: KN.label(d)}; const cap = d.kind === 'ban_an' ? 2500 : 6000; blocks.push(`[${code}] ${(LOAI_NGUON[d.kind] || LOAI_NGUON.khac).ten} – ${d.title || d.name}${d.so ? ' (số ' + d.so + ')' : ''}${d.date ? ', ngày ' + fmtDate(d.date) : ''}\n${knExcerpt(d, o, cap)}`); });
+  const chunks = []; let cur = '';
+  for (const b of blocks) { if (cur && cur.length + b.length > KN.CHUNK) { chunks.push(cur); cur = ''; } cur += (cur ? '\n\n---\n\n' : '') + b; }
+  if (cur) chunks.push(cur);
+  const ask = async (p, what) => { for (let t = 0; ; t++) { if (KN.stop) throw new Error('Đã tạm dừng.'); try { const a = cleanAI(await AI.ask(p)); await sleep(1500); return a; } catch (e) { if (t >= 4 || !/quá tải|bận|429|quota|rate|exhausted|demand/i.test(e.message)) throw e; onStat && onStat(`${what}: máy chủ AI giới hạn lượt gọi, chờ ${30 * (t + 1)} giây rồi thử lại…`); await sleep(30000 * (t + 1)); } } };
+  let notes = [];
+  for (let i = 0; i < chunks.length; i++) { onStat && onStat(`Đang đọc ${docs.length} văn bản – đợt ${i + 1}/${chunks.length}…`); notes.push(await ask(knMapPrompt(o, i + 1, chunks.length, chunks[i]), `Đợt ${i + 1}`)); }
+  // gộp nhiều tầng nếu ghi chép quá dài
+  while (notes.length > 1 && notes.join('\n').length > 90000) {
+    const g = []; let c = [];
+    for (const n of notes) { if (c.length && (c.join('\n').length + n.length > 80000)) { g.push(c); c = []; } c.push(n); }
+    if (c.length) g.push(c);
+    const nn = []; for (let i = 0; i < g.length; i++) { onStat && onStat(`Đang gộp ghi chép (${i + 1}/${g.length})…`); nn.push(g[i].length === 1 ? g[i][0] : await ask(knReducePrompt(o, g[i].map((x, j) => `### Ghi chép ${j + 1}\n${x}`).join('\n\n'), docs.length, false), 'Gộp')); }
+    if (nn.length >= notes.length) break; notes = nn;
+  }
+  onStat && onStat('Đang tổng hợp bộ kỹ năng…');
+  const sheet = await ask(knReducePrompt(o, notes.map((x, j) => `### Ghi chép ${j + 1}\n${x}`).join('\n\n'), docs.length, true), 'Tổng hợp');
+  const c = await AI.load();
+  const s = {key: o.key, name: o.name, d: o.d15, at: Date.now(), nDocs: docs.length, ids: docs.map(d => d.id), refs, sheet, calls: chunks.length + 1, model: AI.model(c)};
+  await KN.put(s); return s;
+}
+
+// thay mã [S..] bằng tên văn bản
+function knCite(s, refs, html) {
+  return html ? s.replace(/\[(S\d+)\]/g, (m, c) => refs[c] ? `<a href="#" data-open="${esc(refs[c].id)}" class="kncite" title="${esc(refs[c].label)}">[${esc(refs[c].label.split(' – ')[0])}]</a>` : m)
+              : s.replace(/\[(S\d+)\]/g, (m, c) => refs[c] ? `[${refs[c].label}]` : m);
+}
+function knNew(s) { if (!s) return 0; const have = new Set(s.ids || []); return KN.docsOf(s.key).filter(d => !have.has(d.id)).length; }
+
+async function renderKN() {
+  const box = $('#knList'); if (!box) return;
+  const rows = DICT.map(o => ({o, n: KN.docsOf(o.key).length})).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+  let h = `<table><tr><th>Tội danh</th><th>Điều</th><th>Văn bản trong kho</th><th>Trạng thái</th><th></th></tr>`; let done = 0;
+  for (const {o, n} of rows) {
+    const s = await KN.get(o.key); const nw = knNew(s); if (s) done++;
+    h += `<tr><td>${esc(o.name)}</td><td>${o.d15 || ''}</td><td>${n}</td><td class="small">${s ? `<span class="pill ok">Đã học ${s.nDocs} văn bản</span> ${new Date(s.at).toLocaleDateString('vi-VN')}${nw ? ` <span class="pill w">+${nw} văn bản mới</span>` : ''}` : '<span class="pill">Chưa học</span>'}</td><td style="white-space:nowrap">${s ? `<button class="b3" data-knview="${o.key}">Xem</button> ` : ''}<button class="b2" style="padding:3px 8px" data-knlearn="${o.key}">${s ? 'Học lại' : 'Học'}</button></td></tr>`;
+  }
+  $('#knSum').textContent = `${done}/${rows.length} tội danh đã có bộ kỹ năng.`;
+  box.innerHTML = h + '</table>';
+  $$('#knList [data-knlearn]').forEach(b => b.onclick = () => knRun([dictByKey(b.dataset.knlearn)]));
+  $$('#knList [data-knview]').forEach(b => b.onclick = () => knView(b.dataset.knview));
+}
+async function knView(k) {
+  const s = await KN.get(k); if (!s) return; const v = $('#knView');
+  v.innerHTML = `<div class="flex"><h3 style="margin:0">Bộ kỹ năng: ${esc(s.name)} (Điều ${s.d || '?'})</h3><button class="b3 right" id="knClose">Đóng</button></div><div class="small muted">AI (${esc(s.model || '')}) đã đọc ${s.nDocs} văn bản, ngày ${new Date(s.at).toLocaleString('vi-VN')}. Bấm vào tên văn bản để mở nguồn.</div><div class="aians">${knCite(mdLite(s.sheet), s.refs, true)}</div>`;
+  v.classList.remove('hidden'); v.scrollIntoView({behavior: 'smooth'});
+  $('#knClose').onclick = () => v.classList.add('hidden');
+  $$('#knView [data-open]').forEach(a => a.onclick = e => { e.preventDefault(); if (typeof openDoc === 'function') openDoc(a.dataset.open); });
+}
+async function knRun(list, opt = {}) {
+  if (KN.busy) { alert('Đang học, vui lòng chờ hoặc bấm Tạm dừng.'); return false; }
+  const c = await AI.load(); if (!c.key) { alert('Chưa có khóa API. Vào thẻ "Sao lưu & cài đặt" → mục "Hỏi AI" để nhập.'); return false; }
+  if (!(await DB.get('meta', 'knOK'))) {
+    if (!confirm('Để AI học, phần mềm sẽ gửi trích đoạn các văn bản trong kho (thông báo rút kinh nghiệm, án lệ, giải đáp, bản án đã công bố…) tới máy chủ AI ở nước ngoài. Không gửi nội dung vụ án đang giải quyết.\n\nĐồng ý tiếp tục?')) return false;
+    await DB.put('meta', true, 'knOK');
+  }
+  KN.busy = true; KN.stop = false; const st = $('#knStat'); const set = s => { if (st) st.textContent = s; if (opt.onStat) opt.onStat(s); };
+  let ok = 0; const err = [];
+  try {
+    for (let i = 0; i < list.length; i++) {
+      const o = list[i]; if (KN.stop) break;
+      try { await knLearn(o, s => set(`(${i + 1}/${list.length}) ${o.name}: ${s}`)); ok++; } catch (e) { if (KN.stop) break; err.push(o.name + ': ' + e.message); if (/khóa API|API key|401|403/i.test(e.message)) break; }
+      if (!opt.silent) renderKN();
+    }
+  } finally { KN.busy = false; }
+  set(KN.stop ? `Đã tạm dừng. Đã học xong ${ok} tội danh.` : `Hoàn thành: đã học ${ok}/${list.length} tội danh.` + (err.length ? ' Lỗi: ' + err.join(' | ') : ''));
+  if (!opt.silent) renderKN(); return ok > 0;
+}
+
+// nội dung đưa vào lời hỏi AI
+async function knForPrompt(R) {
+  const ks = []; if (R.pick) ks.push(R.pick.o.key); for (const e of R.extra || []) if (e.o?.key && !ks.includes(e.o.key)) ks.push(e.o.key);
+  const out = [], miss = [];
+  for (const k of ks) { const s = await KN.get(k); const o = dictByKey(k); if (s) out.push(`--- Bộ kỹ năng về tội ${s.name} (Điều ${s.d}), rút ra từ ${s.nDocs} văn bản trong kho ---\n` + knCite(s.sheet, s.refs, false).slice(0, 30000)); else if (o && KN.docsOf(k).length) miss.push(o); }
+  return {text: out.join('\n\n'), miss};
+}
+
+function bindKN() {
+  if (!$('#knAll')) return;
+  $$('#tabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.t === 'kynang') renderKN(); }));
+  $('#knAll').onclick = async () => {
+    const list = []; for (const o of DICT) { const n = KN.docsOf(o.key).length; if (!n) continue; const s = await KN.get(o.key); if (!s || knNew(s)) list.push({o, n}); }
+    list.sort((a, b) => b.n - a.n);
+    if (!list.length) { alert('Tất cả tội danh đã được học và không có văn bản mới.'); return; }
+    const calls = list.reduce((t, x) => t + Math.ceil(x.n * 3500 / KN.CHUNK) + 1, 0);
+    if (!confirm(`Sẽ học ${list.length} tội danh (${list.reduce((t, x) => t + x.n, 0)} lượt văn bản), khoảng ${calls} lượt gọi AI, mất khoảng ${Math.ceil(calls * 25 / 60)} phút. Có thể bấm "Tạm dừng" và học tiếp sau.\n\nBắt đầu?`)) return;
+    knRun(list.map(x => x.o));
+  };
+  $('#knStop').onclick = () => { KN.stop = true; $('#knStat').textContent = 'Đang dừng sau lượt gọi hiện tại…'; };
+  $('#knExport').onclick = async () => {
+    const arr = []; for (const o of DICT) { const s = await KN.get(o.key); if (s) arr.push(s); }
+    if (!arr.length) { alert('Chưa có bộ kỹ năng nào.'); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({type: 'kynang-kv3', at: Date.now(), skills: arr})], {type: 'application/json'})); a.download = 'Bộ kỹ năng AI ' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+  };
+  $('#knImport').onclick = () => $('#knFile').click();
+  $('#knFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return; let n = 0;
+    try { const j = JSON.parse(await f.text()); for (const s of j.skills || []) { if (!s.key || !s.sheet) continue; const old = await KN.get(s.key); if (!old || (s.at || 0) > (old.at || 0)) { await KN.put(s); n++; } } alert(`Đã nhập ${n} bộ kỹ năng.`); renderKN(); }
+    catch (er) { alert('Tệp không hợp lệ: ' + er.message); } e.target.value = '';
   };
 }
 
