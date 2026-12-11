@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="1.8.0">
+<meta name="app-ver" content="1.8.1">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -222,7 +222,7 @@ ol.tight,ul.tight{margin:4px 0;padding-left:20px}ol.tight li,ul.tight li{margin:
     <div class="muted small">Dùng khóa API của bạn: Google Gemini (tạo miễn phí tại aistudio.google.com) hoặc Anthropic Claude (console.anthropic.com). Khóa được mã hóa bằng mật khẩu phần mềm và chỉ lưu trên máy này.</div>
     <div class="row" style="margin-top:8px">
       <div><label>Nhà cung cấp</label><select id="aiProv"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select></div>
-      <div><label>Mô hình (để trống = mặc định)</label><input id="aiModel" placeholder="gemini-3.5-flash-lite / claude-sonnet-5-5"></div>
+      <div><label>Mô hình (để trống = mặc định)</label><input id="aiModel" placeholder="gemini-3.5-flash / claude-sonnet-5-5"></div>
       <div style="flex:2"><label>Khóa API</label><input type="password" id="aiKey" autocomplete="off"></div>
       <div style="flex:0 0 auto"><button class="b" id="aiSave">Lưu</button> <button class="b3" id="aiDel">Xóa khóa</button></div>
     </div>
@@ -963,6 +963,7 @@ function analyze(text, f) {
   const R0 = {cands, pick, how, views, docs, lessons: lessons.slice(0, 8), clar, law, useNew, toiLessons, toiDocCount, extra: hv.extra};
   try { R0.hp = typeof hpAnalyze === 'function' ? hpAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
   try { R0.nctn = typeof nctnAnalyze === 'function' ? nctnAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
+  try { R0.tnhs = typeof tnhsAnalyze === 'function' ? tnhsAnalyze(R0, f, text) : null; } catch (e) { console.error(e); }
   try { R0.xl = typeof xlAnalyze === 'function' ? xlAnalyze(R0, f, text, typeof CUR_CT !== 'undefined' ? CUR_CT : null) : null; } catch (e) { console.error(e); }
   return R0;
 }
@@ -996,6 +997,7 @@ function renderResult(R, text, f) {
   }
   if (R.extra && R.extra.length) h += `<div class="warnbox"><b>Tội danh cần xem xét truy cứu thêm:</b>${R.extra.map(e => `<div style="margin-top:4px">• <b>${esc(e.o.name)}</b> (Điều ${e.d} BLHS) – ${esc(e.why)}</div>`).join('')}</div>`;
   if (R.law.length) h += `<div class="okbox">${R.law.map(esc).join('<br>')}</div>`;
+  if (R.tnhs) h += tnhsHTML(R.tnhs);
   if (R.nctn) h += nctnHTML(R.nctn);
   if (R.hp) h += hpHTML(R.hp, p) + (R.nctn && R.nctn.nhom && R.nctn.nhom !== 'duoi14' ? '<div class="warnbox small">Số liệu mức đề nghị ở trên chủ yếu là của người thành niên; với người chưa thành niên phải giảm theo Điều 119 Luật Tư pháp người chưa thành niên và ưu tiên hình phạt không phải tù, án treo.</div>' : '');
   if (R.xl) h += xlHTML(R.xl);
@@ -1079,6 +1081,7 @@ function reportDocx() {
   P.push(wP('Cách xác định: ' + R.how, {first: true}));
   for (const l of R.law) P.push(wP('- ' + l, {first: true}));
   if (R.hp && R.hp.n) { P.push(wP('ĐỀ XUẤT KHUNG, KHOẢN VÀ MỨC HÌNH PHẠT (THAM KHẢO ĐỀ NGHỊ CỦA VIỆN KIỂM SÁT TRONG BẢN ÁN)', {b: true, before: 120})); for (const l of hpText(R.hp)) P.push(wP(l, {first: true})); }
+  if (R.tnhs) { P.push(wP('TUỔI CHỊU TRÁCH NHIỆM HÌNH SỰ CỦA TỪNG NGƯỜI (ĐIỀU 12 BLHS)', {b: true, before: 120})); for (const l of tnhsText(R.tnhs)) P.push(wP(l, {first: true})); }
   if (R.nctn) { P.push(wP('NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI (LUẬT TƯ PHÁP NGƯỜI CHƯA THÀNH NIÊN 2024)', {b: true, before: 120})); for (const l of nctnText(R.nctn, false)) P.push(wP('- ' + l, {first: true})); }
   if (R.xl) { P.push(wP('ĐỀ XUẤT XỬ LÝ VỤ ÁN (DỰ THẢO THAM KHẢO)', {b: true, before: 120})); for (const l of xlText(R.xl)) P.push(wP(l, {first: true})); }
   if (LAST.ai) { P.push(wP('Ý KIẾN THAM KHẢO CỦA AI (cần Kiểm sát viên kiểm tra lại)', {b: true, before: 120})); for (const l of LAST.ai.split(/\n+/)) if (l.trim()) P.push(wP(l.replace(/^#+\s*/, '').replace(/\*\*/g, ''), {first: true})); }
@@ -1748,6 +1751,8 @@ function xlAnalyze(R, f, text, CT) {
     const pn = R.nctn?.per?.find(q => q.name === x.name);
     if (pn && pn.age < 18) { note.unshift(pn.age < 14 ? 'CHƯA ĐỦ 14 TUỔI – không chịu trách nhiệm hình sự' : `người chưa thành niên ${pn.age} tuổi: xem xét xử lý chuyển hướng trước; nếu xử phạt tù thì ${pn.nhom}; mức thống kê bên cạnh là của người thành niên, phải giảm`); }
     if (pn && pn.age >= 14 && pn.age < 16 && p?.o.d15) { const kk = H?.kChon; if (!DIEU12_K2.includes(p.o.d15)) note.unshift(`${pn.age} tuổi: tội tại Điều ${p.o.d15} không thuộc khoản 2 Điều 12 BLHS – KHÔNG chịu trách nhiệm hình sự về tội này`); else if (kk && kk <= 2) note.unshift(`${pn.age} tuổi: chỉ chịu TNHS nếu phạm tội rất nghiêm trọng, đặc biệt nghiêm trọng (khoản 2 Điều 12 BLHS) – khoản ${kk} cần kiểm tra mức cao nhất của khung; nếu là tội ít nghiêm trọng, nghiêm trọng thì không chịu TNHS`); }
+    const tr = R.tnhs?.rows?.find(q => q.name === x.name);
+    if (tr && tr.khong) return {name: x.name, born: x.born, toi: 'KHÔNG chịu trách nhiệm hình sự', ref: tr.items.map(i => 'Điều ' + i.d).join(', '), muc: '—', note: [tr.items[0].kl]};
     const ex = (R.extra || []).map(e => e.o.name + ' (Điều ' + e.d + ' – nếu người này sử dụng/chuẩn bị dao có tính sát thương cao)');
     return {name: x.name, born: x.born, toi: (p ? p.o.name : '') + (ex.length ? '; xem xét thêm: ' + ex.join('; ') : ''), ref: (H?.kChon ? 'khoản ' + H.kChon + ' ' : '') + (p?.o.d15 ? 'Điều ' + p.o.d15 + ' BLHS 2015' : ''), muc: a != null ? 'từ ' + hpFmt(a) + ' đến ' + hpFmt(b) + ' tù' : '', note};
   });
@@ -1847,6 +1852,53 @@ function nctnText(N, full) {
   return L;
 }
 
+/* ---------- Tuổi chịu trách nhiệm hình sự của từng người (Điều 12 BLHS) – phần mềm tự tính, AI phải tuân thủ ---------- */
+function tnhsAnalyze(R, f, text) {
+  const yd = f.date ? +f.date.slice(0, 4) : new Date().getFullYear(); const od = f.date || '';
+  const ageAt = p => { if (p.ageTxt != null) return p.ageTxt; if (p.dob && od) { const [y, m, d] = p.dob.split('-').map(Number), [Y, M, D] = od.split('-').map(Number); return Y - y - ((M < m || (M === m && D < d)) ? 1 : 0); } return p.born ? yd - +String(p.born).slice(-4) : null; };
+  const people = (typeof xlPeople === 'function' ? xlPeople(text, typeof CUR_CT !== 'undefined' ? CUR_CT : null) : []).map(p => ({...p, age: ageAt(p)}));
+  if (!people.length) return null;
+  const offs = []; if (R.pick?.o?.d15) offs.push({d: R.pick.o.d15, name: R.pick.o.name}); for (const e of R.extra || []) offs.push({d: e.d, name: e.o.name});
+  const rows = people.map(p => {
+    const items = offs.map(o => {
+      let kl, ok;
+      if (p.age == null) { kl = 'Chưa xác định được tuổi – cần xác định ngày, tháng, năm sinh'; ok = null; }
+      else if (p.age < 14) { kl = 'KHÔNG chịu trách nhiệm hình sự (chưa đủ 14 tuổi – Điều 12 BLHS)'; ok = false; }
+      else if (p.age < 16) {
+        if (!DIEU12_K2.includes(o.d)) { kl = `KHÔNG chịu trách nhiệm hình sự về tội này: Điều ${o.d} không thuộc danh mục khoản 2 Điều 12 BLHS (người từ đủ 14 đến dưới 16 tuổi)`; ok = false; }
+        else { kl = `Chỉ chịu TNHS nếu hành vi thuộc khoản có mức cao nhất của khung trên 07 năm tù (tội rất nghiêm trọng, đặc biệt nghiêm trọng – khoản 2 Điều 12 BLHS); nếu chỉ thuộc khoản có mức cao nhất từ 07 năm tù trở xuống thì KHÔNG chịu TNHS`; ok = 'dk'; }
+      }
+      else if (p.age < 18) { kl = 'Chịu TNHS – người chưa thành niên, áp dụng Luật Tư pháp người chưa thành niên'; ok = true; }
+      else { kl = 'Chịu TNHS'; ok = true; }
+      return {toi: o.name, d: o.d, kl, ok};
+    });
+    return {name: p.name, age: p.age, items, khong: items.length > 0 && items.every(i => i.ok === false), dk: items.length > 0 && items.every(i => i.ok === false || i.ok === 'dk') && items.some(i => i.ok === 'dk')};
+  });
+  return {rows, coTreEm: rows.some(r => r.age != null && r.age < 18)};
+}
+function tnhsHTML(T) {
+  if (!T || !T.rows.length) return '';
+  let h = `<h3>Tuổi chịu trách nhiệm hình sự của từng người (Điều 12 BLHS)</h3><table><tr><th>Người thực hiện</th><th>Tuổi khi phạm tội</th><th>Kết luận theo từng tội</th></tr>`;
+  for (const r of T.rows) h += `<tr${r.khong ? ' style="background:#fdecea"' : r.dk ? ' style="background:#fff7e8"' : ''}><td><b>${esc(r.name)}</b></td><td>${r.age == null ? '<span class="muted">chưa rõ</span>' : r.age + ' tuổi'}</td><td>${r.items.map(i => `<div><b>${esc(i.toi)}</b> (Điều ${i.d}): ${i.ok === false ? '<b style="color:#b3261e">' + esc(i.kl) + '</b>' : esc(i.kl)}</div>`).join('') || '<span class="muted">chưa xác định tội danh</span>'}</td></tr>`;
+  return h + `</table><div class="small muted">Tuổi tính theo ngày sinh (nếu có) hoặc năm sinh so với ngày phạm tội; phải đối chiếu giấy tờ hộ tịch (Điều 25 Luật Tư pháp người chưa thành niên).</div>`;
+}
+function tnhsText(T) {
+  if (!T) return [];
+  return T.rows.map(r => `- ${r.name} (${r.age == null ? 'chưa rõ tuổi' : r.age + ' tuổi khi phạm tội'}): ` + r.items.map(i => `${i.toi} (Điều ${i.d}) → ${i.kl}`).join('; '));
+}
+// đối chiếu câu trả lời AI: người KHÔNG chịu TNHS mà AI vẫn đề xuất hình phạt tù
+function tnhsCheckAI(T, ans) {
+  if (!T) return [];
+  const warn = []; const names = T.rows.map(r => r.name);
+  for (const r of T.rows.filter(r => r.khong || r.dk)) {
+    const i = ans.indexOf(r.name); if (i < 0) continue;
+    let end = ans.length; for (const n of names) { if (n === r.name) continue; const j = ans.indexOf(n, i + r.name.length); if (j > i && j < end) end = j; }
+    const sec = ans.slice(i, end);
+    if (/\d+\s*(tháng|năm)\s*tù|xử phạt|hình phạt tù|cải tạo không giam giữ|phạt tiền/i.test(sec) && !/không chịu trách nhiệm hình sự/i.test(sec)) warn.push(r.khong ? `${r.name} (${r.age} tuổi) KHÔNG chịu trách nhiệm hình sự theo Điều 12 BLHS, nhưng ý kiến AI vẫn đề xuất hình phạt – không sử dụng phần đề xuất này.` : `${r.name} (${r.age} tuổi) không chịu TNHS về ${r.items.filter(i => i.ok === false).map(i => 'Điều ' + i.d).join(', ')}; với ${r.items.filter(i => i.ok === 'dk').map(i => 'Điều ' + i.d).join(', ')} chỉ chịu TNHS nếu thuộc khoản có mức cao nhất trên 07 năm tù – ý kiến AI đề xuất hình phạt cho người này, cần kiểm tra lại.`);
+  }
+  return warn;
+}
+
 /* ====================== BẢN CÓ KẾT NỐI MẠNG ======================
    - Kho kiến thức tải qua bộ cài (kho.js, mã hóa AES-GCM bằng mã kho của đơn vị trong khoa.js).
    - Hỏi AI: chỉ gửi khi người dùng bấm, sau khi xem và xác nhận nội dung đã ẩn danh. */
@@ -1865,7 +1917,7 @@ const AI = {
   cfg: null,
   async load() { if (this.cfg) return this.cfg; const enc = await DB.get('meta', 'aiCfg'); let c = {provider: 'gemini', model: '', key: ''}; if (enc && Crypt.key) { try { c = await Crypt.dec(enc); } catch {} } this.cfg = c; return c; },
   async save(c) { this.cfg = c; await DB.put('meta', await Crypt.enc(c), 'aiCfg'); },
-  model(c) { return c.model || (c.provider === 'claude' ? 'claude-sonnet-5-5' : 'gemini-3.5-flash-lite'); },
+  model(c) { return c.model || (c.provider === 'claude' ? 'claude-sonnet-5-5' : 'gemini-3.5-flash'); },
   async ask(prompt) {
     const c = await this.load(); if (!c.key) throw new Error('Chưa nhập khóa API trong thẻ Sao lưu & cài đặt.');
     if (c.provider === 'claude') {
@@ -1877,7 +1929,7 @@ const AI = {
     const busy = (r, j) => [429, 500, 502, 503, 504].includes(r.status) || /high demand|overloaded|unavailable|try again/i.test(j.error?.message || '');
     const wait = ms => new Promise(s => setTimeout(s, ms));
     const tried = []; let last = null;
-    const queue = [this.model(c), 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash'];
+    const queue = [this.model(c), 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
     for (let qi = 0; qi < queue.length; qi++) {
       const m = queue[qi]; if (tried.includes(m)) continue; tried.push(m);
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -1929,6 +1981,8 @@ function anonymize(text, CT, refYear) {
   return {text: t, map};
 }
 
+let ANON_MAP = new Map();
+function anonLine(s) { let t = s; for (const [n, tag] of [...ANON_MAP].sort((a, b) => b[0].length - a[0].length)) t = t.split(n).join(tag); return t; }
 function aiPrompt(R, anonText, people) {
   const L = [];
   L.push('Bạn là Kiểm sát viên giàu kinh nghiệm của Viện kiểm sát nhân dân Việt Nam. Hãy dự thảo phần ĐỀ XUẤT HƯỚNG XỬ LÝ cho vụ án hình sự dưới đây, áp dụng Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017, 2025), Bộ luật Tố tụng hình sự 2015 và Nghị quyết 326/2016/UBTVQH14; nếu hành vi xét xử từ 01/3/2027 hoặc Bộ luật Hình sự 2026 có lợi hơn cho người phạm tội thì nêu rõ.');
@@ -1947,6 +2001,9 @@ IV. XỬ LÝ VẬT CHỨNG – từng vật chứng: tịch thu sung ngân sách
 V. ÁN PHÍ – án phí hình sự sơ thẩm 200.000 đồng/bị cáo; án phí dân sự sơ thẩm (nếu có, tính trên số tiền phải bồi thường); trường hợp được miễn (Điều 12 NQ 326/2016/UBTVQH14).
 VI. VẤN ĐỀ CẦN LÀM RÕ THÊM (nếu hồ sơ còn thiếu dữ kiện để kết luận chắc chắn).
 Khi số liệu trong vụ án chưa đủ, hãy nêu giả định đã dùng. Khi viện dẫn nguồn trong danh sách dưới, ghi số hiệu.`);
+  if (R.tnhs && R.tnhs.rows.length) { L.push('\n=== KẾT LUẬN BẮT BUỘC VỀ TUỔI CHỊU TRÁCH NHIỆM HÌNH SỰ (phần mềm đã tính theo Điều 12 BLHS – PHẢI tuân thủ, không được đề xuất hình phạt cho người không chịu TNHS) ===');
+    L.push(...tnhsText(R.tnhs).map(s => anonLine(s)));
+    L.push('Với người KHÔNG chịu trách nhiệm hình sự: ghi rõ "Không chịu trách nhiệm hình sự", không đề xuất tội danh, mức hình phạt; chỉ nêu hướng xử lý khác (xử lý vi phạm hành chính, biện pháp giáo dục, trách nhiệm bồi thường của cha mẹ theo Điều 586 BLDS…) và việc đình chỉ/không khởi tố đối với người đó (Điều 157 BLTTHS). Với người từ đủ 14 đến dưới 16 tuổi mà tội thuộc khoản 2 Điều 12: phải xác định khoản cụ thể, nếu khung có mức cao nhất từ 07 năm tù trở xuống thì không chịu TNHS.'); }
   L.push('\n=== NỘI DUNG VỤ VIỆC (đã ẩn danh) ===\n' + anonText.slice(0, 14000));
   L.push('\n=== KẾT QUẢ PHÂN TÍCH CỦA PHẦN MỀM (tham khảo) ===');
   L.push('Tội danh đề xuất: ' + (R.pick ? R.pick.o.name + ' – ' + dieuLabel(R.pick.o, R.useNew) : '(chưa có)'));
@@ -2000,13 +2057,13 @@ function bindAI() {
   $('#btnAI').onclick = async () => {
     if (!LAST) return; const c = await AI.load();
     if (!c.key) { alert('Chưa có khóa API. Vào thẻ "Sao lưu & cài đặt" → mục "Hỏi AI" để nhập.'); return; }
-    const an = anonymize(LAST.text, LAST.CT, LAST.f?.date ? +LAST.f.date.slice(0, 4) : new Date().getFullYear()); LAST.anonMap = [...an.map.entries()]; const bican = (LAST.R.xl?.rows || []).map(r => an.map.get(r.name) || r.name); $('#aiPrev').value = aiPrompt(LAST.R, an.text, bican.length ? bican : [...new Set(an.map.values())]);
+    const an = anonymize(LAST.text, LAST.CT, LAST.f?.date ? +LAST.f.date.slice(0, 4) : new Date().getFullYear()); LAST.anonMap = [...an.map.entries()]; ANON_MAP = an.map; const bican = (LAST.R.xl?.rows || []).map(r => an.map.get(r.name) || r.name); $('#aiPrev').value = aiPrompt(LAST.R, an.text, bican.length ? bican : [...new Set(an.map.values())]);
     $('#aiConfirm').checked = false; $('#aiBox').classList.remove('hidden'); $('#aiOut').innerHTML = ''; $('#aiBox').scrollIntoView({behavior: 'smooth'});
   };
   $('#aiSend').onclick = async () => {
     if (!$('#aiConfirm').checked) { alert('Hãy đọc lại nội dung sẽ gửi và đánh dấu xác nhận trước.'); return; }
     const out = $('#aiOut'); out.innerHTML = '<div class="muted" id="aiStat">Đang hỏi AI…</div>'; $('#aiSend').disabled = true; AI.onStatus = s => { const e = $('#aiStat'); if (e) e.textContent = s; };
-    try { const ans = cleanAI(deanonymize(await AI.ask($('#aiPrev').value), LAST.anonMap)); out.innerHTML = `<div class="warnbox small">Ý kiến của AI chỉ để tham khảo, có thể sai. Kiểm sát viên phải tự kiểm tra căn cứ trước khi sử dụng.</div><div class="aians">${mdLite(ans)}</div>`; LAST.ai = ans; }
+    try { const ans = cleanAI(deanonymize(await AI.ask($('#aiPrev').value), LAST.anonMap)); const wn = typeof tnhsCheckAI === 'function' ? tnhsCheckAI(LAST.R.tnhs, ans) : []; out.innerHTML = (wn.length ? `<div class="warnbox" style="background:#fdecea;border-color:#e8a29b"><b>Ý kiến AI trái với kết luận về tuổi chịu trách nhiệm hình sự:</b>${wn.map(w => `<div>• ${esc(w)}</div>`).join('')}</div>` : '') + `<div class="warnbox small">Ý kiến của AI chỉ để tham khảo, có thể sai. Kiểm sát viên phải tự kiểm tra căn cứ trước khi sử dụng.</div><div class="aians">${mdLite(ans)}</div>`; LAST.ai = ans; }
     catch (e) { out.innerHTML = `<div class="warnbox">Không hỏi được AI: ${esc(e.message)}. </div>`; }
     finally { $('#aiSend').disabled = false; }
   };
