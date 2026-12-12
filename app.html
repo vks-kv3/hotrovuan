@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="2.0.1">
+<meta name="app-ver" content="2.1.0">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -1095,7 +1095,8 @@ function reportDocx() {
   const fl = [['Giai đoạn', {tinbao: 'Giải quyết nguồn tin', dieutra: 'Khởi tố, điều tra', truyto: 'Truy tố', xetxu: 'Xét xử'}[stage]], ['Ngày thực hiện hành vi', fmtDate(f.date)], ['Giá trị tài sản', fmtMoney(f.value)], ['Tỷ lệ tổn thương cơ thể', f.injury != null ? f.injury + '%' : ''], ['Tuổi người thực hiện', f.age != null ? f.age + ' tuổi' : ''], ['Tình tiết khác', f.flags.join('; ')]];
   for (const [k, v] of fl) if (v) P.push(wP([[k + ': ', {b: true}], [v]], {ind: 567, hang: 0}));
   const aiMode = !!LAST.ai && typeof onAnalyzed === 'function';
-  const mdP = s => { for (const l of s.split(/\n+/)) if (l.trim()) P.push(wP(l.replace(/^#+\s*/, '').replace(/\*\*/g, '').replace(/^\s*[-*]\s+/, '- '), {first: true})); };
+  const mdP = s => { for (const l0 of s.split(/\n+/)) { if (!l0.trim()) continue; const l = l0.replace(/^#+\s*/, '').replace(/\*\*/g, '').replace(/^\s*[-*]\s+/, '- '); const kd = typeof aiLineKind === 'function' ? aiLineKind(l) : {k: 'p'};
+    if (kd.k === 'h') P.push(wP(l.trim(), {b: true, before: 120})); else if (kd.k === 'who') P.push(wP(l.trim(), {b: true, first: true})); else if (kd.k === 'lab') P.push(wP([[kd.lab, {b: true}], [kd.rest]], {first: true})); else P.push(wP(l, {first: true})); } };
   if (aiMode) {
     P.push(wP('III. ĐỀ XUẤT HƯỚNG GIẢI QUYẾT (AI phân tích trên cơ sở kho nguồn – Kiểm sát viên kiểm tra lại)', {b: true, before: 120})); mdP(LAST.ai);
     if (LAST.chat && LAST.chat.length) { P.push(wP('IV. HỎI ĐÁP THÊM VỚI AI', {b: true, before: 120})); for (const m of LAST.chat) { P.push(wP([[(m.q ? 'Hỏi: ' : 'Trả lời: '), {b: true}], [m.q ? m.q : '']], {first: true})); if (!m.q) mdP(m.a); } }
@@ -1331,6 +1332,7 @@ function bindUI() {
     const salt = crypto.getRandomValues(new Uint8Array(16)); const nk = await Crypt.derive($('#cpNew').value, salt);
     for (const c of await DB.all('cases')) { try { const o = await Crypt.dec(c.data, oldK); c.data = await Crypt.enc(o, nk); await DB.put('cases', c); } catch {} }
     { const ai = await DB.get('meta', 'aiCfg'); if (ai) { try { await DB.put('meta', await Crypt.enc(await Crypt.dec(ai, oldK), nk), 'aiCfg'); } catch {} } }
+    { const ac = await DB.get('meta', 'aicache'); if (ac) { try { await DB.put('meta', await Crypt.enc(await Crypt.dec(ac, oldK), nk), 'aicache'); } catch {} } }
     await DB.put('meta', {salt: b64(salt), ver: await Crypt.enc('VKS-KV3-OK', nk)}, 'auth'); Crypt.key = nk; $('#cpOld').value = $('#cpNew').value = ''; $('#cpMsg').textContent = 'Đã đổi mật khẩu và mã hóa lại các vụ án.';
   };
   $('#idleMin').onchange = async () => { const v = Math.max(1, +$('#idleMin').value || 15); IDLE_MIN = v; await DB.put('meta', v, 'idleMin'); };
@@ -1962,11 +1964,11 @@ const AI = {
   async chat(msgs, opt = {}) {
     const c = await this.load(); if (!c.key) throw new Error('Chưa nhập khóa API trong thẻ Sao lưu & cài đặt.');
     if (c.provider === 'claude') {
-      const r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify({model: this.model(c), max_tokens: 8000, messages: msgs.map(m => ({role: m.role === 'model' ? 'assistant' : 'user', content: m.text}))})});
+      const r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify({model: this.model(c), max_tokens: 8000, temperature: 0, messages: msgs.map(m => ({role: m.role === 'model' ? 'assistant' : 'user', content: m.text}))})});
       const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || ('Lỗi ' + r.status));
       return (j.content || []).map(x => x.text || '').join('\n');
     }
-    const call = async m => { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': c.key}, body: JSON.stringify({contents: msgs.map(m => ({role: m.role === 'model' ? 'model' : 'user', parts: [{text: m.text}]})), generationConfig: Object.assign({temperature: 0.2}, opt.json ? {responseMimeType: 'application/json'} : {})})}); let j = {}; try { j = await r.json(); } catch {} return {r, j}; };
+    const call = async m => { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': c.key}, body: JSON.stringify({contents: msgs.map(m => ({role: m.role === 'model' ? 'model' : 'user', parts: [{text: m.text}]})), generationConfig: Object.assign({temperature: 0, topP: 1, topK: 1, seed: 2026}, opt.json ? {responseMimeType: 'application/json'} : {})})}); let j = {}; try { j = await r.json(); } catch {} return {r, j}; };
     const busy = (r, j) => [429, 500, 502, 503, 504].includes(r.status) || /high demand|overloaded|unavailable|try again/i.test(j.error?.message || '');
     const wait = ms => new Promise(s => setTimeout(s, ms));
     const tried = []; let last = null;
@@ -2025,12 +2027,15 @@ function anonymize(text, CT, refYear) {
 let ANON_MAP = new Map();
 let KN_TEXT = '';
 function anonLine(s) { let t = s; for (const [n, tag] of [...ANON_MAP].sort((a, b) => b[0].length - a[0].length)) t = t.split(n).join(tag); return t; }
+// Quy tắc trình bày dùng chung cho mọi câu trả lời của AI (để lần nào cũng giống nhau)
+const AI_FORMAT = 'QUY TẮC TRÌNH BÀY (bắt buộc, lần nào cũng giống nhau): chỉ viết tiếng Việt chuẩn, đúng chính tả; không dùng ký tự Trung Quốc, không dùng công thức LaTeX; KHÔNG dùng dấu ** hoặc * để in đậm, in nghiêng; KHÔNG dùng dấu #; tiêu đề mục lớn viết trên một dòng riêng theo dạng "I. TÊN MỤC" (chữ in hoa); với từng bị can viết một dòng riêng "Bị can [NGƯỜI A]:"; ý con đánh số "1.", "2." theo dạng "Tên ý: nội dung"; liệt kê dùng gạch đầu dòng "- "; không viết lời chào, lời mở đầu hay lời kết ngoài bố cục.';
+const AI_CONSISTENT = 'YÊU CẦU NHẤT QUÁN: trước khi trả lời, rà lại toàn bộ đề xuất ban đầu và các câu trả lời trước trong cuộc hỏi đáp này. Câu trả lời phải thống nhất với các ý đã nêu; khi câu hỏi liên quan đến một mục đã có trong đề xuất (ví dụ vấn đề cần làm rõ, yêu cầu giám định, tội danh cần xem xét thêm) thì phải nhắc lại ĐẦY ĐỦ các ý đã nêu ở mục đó rồi mới bổ sung. Chỉ được thay đổi ý kiến khi có căn cứ mới, và phải ghi rõ "Thay đổi so với ý kiến trước:" kèm lý do.';
 function aiPrompt(R, anonText, people) {
   const L = [];
   L.push('Bạn là Kiểm sát viên giàu kinh nghiệm của Viện kiểm sát nhân dân Việt Nam. Hãy dự thảo phần ĐỀ XUẤT HƯỚNG XỬ LÝ cho vụ án hình sự dưới đây, áp dụng Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017, 2025), Bộ luật Tố tụng hình sự 2015 và Nghị quyết 326/2016/UBTVQH14; nếu hành vi xét xử từ 01/3/2027 hoặc Bộ luật Hình sự 2026 có lợi hơn cho người phạm tội thì nêu rõ.');
   L.push('Khi đưa ra ý kiến, ưu tiên dựa vào BỘ KỸ NĂNG ĐÃ HỌC và các nguồn trong kho được cung cấp; với mỗi ý quan trọng (tội danh, khung, mức đề nghị, xử lý vật chứng) ghi văn bản căn cứ trong ngoặc vuông.');
   L.push('Tên người trong vụ án đã được thay bằng ký hiệu như [NGƯỜI A], [NGƯỜI B]; giữ nguyên các ký hiệu này khi trả lời.');
-  L.push('Yêu cầu trình bày: chỉ viết tiếng Việt chuẩn, đúng chính tả, không dùng ký tự Trung Quốc, không dùng công thức LaTeX; dùng tiêu đề và gạch đầu dòng đơn giản. Không coi việc "chưa đủ 18 tuổi" là tình tiết giảm nhẹ theo Điều 51 BLHS.');
+  L.push(AI_FORMAT + ' Không coi việc "chưa đủ 18 tuổi" là tình tiết giảm nhẹ theo Điều 51 BLHS.');
   L.push(`BẮT BUỘC trả lời đúng bố cục sau, ngắn gọn, cụ thể, không bỏ mục nào:
 I. TRÁCH NHIỆM HÌNH SỰ – lập riêng cho TỪNG bị can (${people.length ? people.join(', ') : 'mỗi người thực hiện hành vi'}), mỗi người gồm:
   1. Vai trò trong vụ án (chủ mưu, cầm đầu, thực hành, giúp sức, xúi giục…).
@@ -2042,7 +2047,7 @@ II. TRÁCH NHIỆM DÂN SỰ – ai phải bồi thường cho ai, bao nhiêu, �
 III. BIỆN PHÁP TƯ PHÁP – Điều 46, 47, 48 BLHS: tịch thu, trả lại, buộc bồi thường… (cụ thể từng khoản tiền, tài sản).
 IV. XỬ LÝ VẬT CHỨNG – từng vật chứng: tịch thu sung ngân sách nhà nước / tịch thu tiêu hủy / trả lại cho ai; căn cứ Điều 106 BLTTHS.
 V. ÁN PHÍ – án phí hình sự sơ thẩm 200.000 đồng/bị cáo; án phí dân sự sơ thẩm (nếu có, tính trên số tiền phải bồi thường); trường hợp được miễn (Điều 12 NQ 326/2016/UBTVQH14).
-VI. VẤN ĐỀ CẦN LÀM RÕ THÊM (nếu hồ sơ còn thiếu dữ kiện để kết luận chắc chắn).
+VI. VẤN ĐỀ CẦN LÀM RÕ THÊM – phải liệt kê ĐẦY ĐỦ, không được bỏ sót: (a) toàn bộ vấn đề cần làm rõ đã nhận diện ở bước đọc nhanh (danh sách bên dưới); (b) mọi yêu cầu giám định, định giá, xác minh cần có để khẳng định hoặc loại trừ TỪNG tội đang xem xét, kể cả tội cần xem xét truy cứu thêm (ví dụ giám định vũ khí, hung khí để xác định có hay không tội theo Điều 304, 306 BLHS); (c) dữ kiện còn thiếu để xác định khung, mức hình phạt. Mỗi vấn đề viết một dòng: Cần làm rõ gì – để xác định điều gì – biện pháp (giám định, định giá, lấy lời khai, đối chất, thực nghiệm điều tra…).
 Khi số liệu trong vụ án chưa đủ, hãy nêu giả định đã dùng. Khi viện dẫn nguồn trong danh sách dưới, ghi số hiệu.`);
   if (R.tnhs && R.tnhs.rows.length) { L.push('\n=== KẾT LUẬN BẮT BUỘC VỀ TUỔI CHỊU TRÁCH NHIỆM HÌNH SỰ (phần mềm đã tính theo Điều 12 BLHS – PHẢI tuân thủ, không được đề xuất hình phạt cho người không chịu TNHS) ===');
     L.push(...tnhsText(R.tnhs).map(s => anonLine(s)));
@@ -2077,9 +2082,21 @@ function deanonymize(s, map) { let t = s; for (const [name, tag] of (map || []).
 // làm sạch câu trả lời AI: bỏ ký tự Trung Quốc lẫn vào, ký hiệu LaTeX
 function cleanAI(s) {
   return s.replace(/giảm\s*[\u3400-\u9FFF\uF900-\uFAFF]+/g, 'giảm nhẹ').replace(/[\u3400-\u9FFF\uF900-\uFAFF\u3000-\u303F]+/g, '')
-    .replace(/\$\s*\\(?:right|long)arrow\s*\$/g, '→').replace(/\\rightarrow/g, '→').replace(/\$\s*\\(?:leq|le)\s*\$/g, '≤').replace(/\$\s*\\(?:geq|ge)\s*\$/g, '≥').replace(/\$([^$\n]{1,40})\$/g, '$1');
+    .replace(/\$\s*\\(?:right|long)arrow\s*\$/g, '→').replace(/\\rightarrow/g, '→').replace(/\$\s*\\(?:leq|le)\s*\$/g, '≤').replace(/\$\s*\\(?:geq|ge)\s*\$/g, '≥').replace(/\$([^$\n]{1,40})\$/g, '$1')
+    // thống nhất định dạng: bỏ in đậm/in nghiêng/tiêu đề kiểu markdown do AI tự thêm
+    .replace(/^\s*#{1,6}\s*/gm, '').replace(/\*\*|__/g, '').replace(/^(\s*)\*\s+/gm, '$1- ').replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, '$1$2')
+    .replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
 }
-
+// Kiểu dòng trong câu trả lời AI (dùng chung cho màn hình và báo cáo Word)
+const AI_ROMAN = /^\s*(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\.\s+\S/;
+function aiLineKind(t) {
+  const x = t.trim();
+  if (AI_ROMAN.test(x)) return {k: 'h'};
+  if (/^(Bị can|Bị cáo|Người|Đối với)\b.{0,80}:$/.test(x)) return {k: 'who'};
+  const m = x.match(/^(\d{1,2}\.\s+[^:]{2,70}:)(.*)$/);
+  if (m) return {k: 'lab', lab: m[1], rest: m[2]};
+  return {k: 'p'};
+}
 function mdLite(s) {
   const out = [];
   for (let line of esc(s).split('\n')) {
@@ -2090,8 +2107,12 @@ function mdLite(s) {
     let m;
     if ((m = l.match(/^\s*#{1,3}\s+(.*)$/))) { out.push('<h4>' + m[1] + '</h4>'); continue; }
     if ((m = l.match(/^\s*#{4,6}\s+(.*)$/))) { out.push('<h5>' + m[1] + '</h5>'); continue; }
+    const kd = aiLineKind(l);
+    if (kd.k === 'h') { out.push('<h4>' + l.trim() + '</h4>'); continue; }
+    if (kd.k === 'who') { out.push('<p class="who"><b>' + l.trim() + '</b></p>'); continue; }
     if ((m = l.match(/^(\s{2,}|\t)\s*[-*•]\s+(.*)$/))) { out.push('<div class="li2">◦ ' + m[2] + '</div>'); continue; }
     if ((m = l.match(/^\s*[-*•]\s+(.*)$/))) { out.push('<div class="li">• ' + m[1] + '</div>'); continue; }
+    if (kd.k === 'lab') { out.push('<p><b>' + kd.lab + '</b>' + kd.rest + '</p>'); continue; }
     out.push('<p>' + l + '</p>');
   }
   return out.join('\n').replace(/\n{2,}/g, '\n');
@@ -2295,6 +2316,19 @@ function aiQExcerpt(text, qt, cap) {
 }
 function aiKeys() { const R = LAST?.R2; if (!R || !R.pick) return []; return [R.pick.o.key, ...(R.extra || []).map(e => e.o.key)].filter((k, i, a) => k && a.indexOf(k) === i); }
 
+// Lưu kết quả AI theo nội dung vụ việc (mã hóa bằng mật khẩu): cùng một vụ việc thì lần sau trả lại đúng kết quả cũ,
+// chỉ phân tích lại khi Kiểm sát viên bấm "Phân tích lại".
+const AI_CACHE_MAX = 40;
+async function aiHash(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+const aiNormQ = q => norm(q).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+async function aiCacheAll() { const e = await DB.get('meta', 'aicache'); if (!e || !Crypt.key) return {order: [], items: {}}; try { return await Crypt.dec(e); } catch { return {order: [], items: {}}; } }
+async function aiCacheGet(h) { return (await aiCacheAll()).items[h] || null; }
+async function aiCachePut(h, entry) {
+  if (!Crypt.key) return; const c = await aiCacheAll();
+  c.items[h] = entry; c.order = [h, ...c.order.filter(x => x !== h)];
+  for (const x of c.order.splice(AI_CACHE_MAX)) delete c.items[x];
+  await DB.put('meta', await Crypt.enc(c), 'aicache');
+}
 async function onAnalyzed() {
   if (!$('#aiPanel')) return;
   const c = await AI.load();
@@ -2306,16 +2340,19 @@ async function onAnalyzed() {
   $('#aiStat').innerHTML = c.key ? 'Kiểm tra nội dung đã ẩn danh (bấm "Xem nội dung sẽ gửi"), đánh dấu xác nhận rồi bấm <b>AI phân tích và đề xuất</b>.' : '<span style="color:#b3261e">Chưa có khóa API: vào thẻ "Sao lưu &amp; cài đặt" → mục "Hỏi AI" để nhập khóa (Gemini hoặc Claude).</span>';
 }
 
-async function aiRun() {
+async function aiRun(force) {
   if (!LAST || !FLOW) return;
   if (!$('#aiConfirm').checked) { alert('Hãy kiểm tra nội dung đã ẩn danh và đánh dấu xác nhận trước khi gửi.'); return; }
   const c = await AI.load(); if (!c.key) { alert('Chưa có khóa API. Vào thẻ "Sao lưu & cài đặt" → mục "Hỏi AI" để nhập.'); return; }
   const anText = $('#aiPrev').value; const st = s => { $('#aiStat').textContent = s; }; AI.onStatus = s => st(s);
+  const hk = await aiHash([c.provider, AI.model(c), anText.replace(/\s+/g, ' ').trim()].join('|'));
+  const cached = force ? null : await aiCacheGet(hk);
+  FLOW.hash = hk; FLOW.cache = cached;
   const btn = $('#aiRun'); btn.disabled = true; $('#aiOut').innerHTML = ''; $('#aiChat').innerHTML = ''; $('#aiQA').classList.add('hidden'); LAST.chat = [];
   try {
     const {R, f, text} = LAST;
     // BƯỚC 1 – xác định sơ bộ tội danh
-    st('Bước 1/2: AI đọc vụ việc, xác định sơ bộ tội danh…');
+    st(cached ? 'Mở lại kết quả AI đã phân tích vụ việc này…' : 'Bước 1/2: AI đọc vụ việc, xác định sơ bộ tội danh…');
     const danhMuc = DICT.map(o => `${o.name} (Điều ${o.d15 || '?'})`).join('; ');
     const thamKhao = (R.cands || []).slice(0, 5).map(x => x.o.name).join('; ');
     const p1 = `Bạn là Kiểm sát viên giàu kinh nghiệm của Viện kiểm sát nhân dân Việt Nam. Đọc nội dung vụ việc dưới đây (tên người đã thay bằng ký hiệu) và xác định SƠ BỘ tội danh theo Bộ luật Hình sự 2015 (sửa đổi, bổ sung). Chú ý: hành vi chính, hậu quả, tuổi từng người, dấu hiệu định khung, các tội khác cần truy cứu thêm (tối đa 4 tội).
@@ -2328,7 +2365,8 @@ Phần mềm phân tích theo quy tắc (chỉ tham khảo, có thể sai): ${th
 NỘI DUNG VỤ VIỆC:
 ${anText.slice(0, 14000)}`;
     let s1 = {toi: [], can_lam_ro: []};
-    try { s1 = aiParseJSON(await AI.ask(p1, {json: true})); } catch (e) { if (!/JSON|Unexpected|token/i.test(e.message)) throw e; }
+    if (cached) s1 = cached.s1;
+    else { try { s1 = aiParseJSON(await AI.ask(p1, {json: true})); } catch (e) { if (!/JSON|Unexpected|token/i.test(e.message)) throw e; } }
     const toi = (s1.toi || []).map(t => ({t, o: aiDictFind(t)})).filter((x, i, a) => x.o && a.findIndex(y => y.o?.key === x.o.key) === i);
     // dựng lại các phần tính toán theo tội danh AI xác định
     const R2 = Object.assign({}, R, {aiStep: {toi: (s1.toi || []).map(t => ({...t, ten: aiDictFind(t)?.name || t.ten})), can_lam_ro: s1.can_lam_ro || []}});
@@ -2344,23 +2382,31 @@ ${anText.slice(0, 14000)}`;
     } else { R2.pick = null; R2.extra = []; }
     LAST.R2 = R2;
     // BƯỚC 2 – soạn đề xuất
-    st('Bước 2/2: AI đối chiếu bộ kỹ năng, nguồn trong kho và soạn đề xuất…');
+    if (!cached) st('Bước 2/2: AI đối chiếu bộ kỹ năng, nguồn trong kho và soạn đề xuất…');
     let knMiss = [];
     KN_TEXT = ''; if (R2.pick && typeof knForPrompt === 'function') { const k = await knForPrompt(R2); KN_TEXT = k.text; knMiss = k.miss; }
     const bican = (R2.xl?.rows || []).map(r => FLOW.an.map.get(r.name) || r.name);
     const prompt = aiPrompt(R2.pick ? R2 : Object.assign({}, R2, {pick: R.pick}), anText, bican.length ? bican : [...new Set(FLOW.an.map.values())]);
     FLOW.msgs = [{role: 'user', text: prompt}];
-    const raw = await AI.chat(FLOW.msgs); FLOW.msgs.push({role: 'model', text: raw});
+    const raw = cached ? cached.raw : await AI.chat(FLOW.msgs); FLOW.msgs.push({role: 'model', text: raw});
+    if (!cached) { FLOW.cache = {s1, raw, at: Date.now(), model: AI.model(c), chat: []}; await aiCachePut(hk, FLOW.cache); }
     const ans = cleanAI(deanonymize(raw, LAST.anonMap)); LAST.ai = ans;
     const wn = typeof tnhsCheckAI === 'function' ? tnhsCheckAI(R2.tnhs, ans) : [];
     let h = '';
+    h += `<div class="small" style="margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${cached ? `<span class="pill">Kết quả đã phân tích ngày ${new Date(cached.at).toLocaleString('vi-VN')} – giữ nguyên để thống nhất</span>` : '<span class="pill ok">Kết quả mới, đã lưu cho vụ việc này</span>'} <button class="b2" id="aiRedo" style="padding:3px 10px">Phân tích lại</button></div>`;
     if (R2.pick) h += `<div class="small" style="margin-bottom:6px">Tội danh AI xác định: <b>${esc([R2.pick.o, ...(R2.extra || []).map(e => e.o)].map(o => o.name + (o.d15 ? ' (Điều ' + o.d15 + ')' : '')).join('; '))}</b>${KN_TEXT ? ' <span class="pill ok">đã dùng bộ kỹ năng AI học từ kho</span>' : ''}</div>`;
     if (knMiss.length) h += `<div class="warnbox small">AI chưa học kho về tội <b>${knMiss.map(o => esc(o.name)).join(', ')}</b>. <button class="b2" id="aiKNlearn" style="padding:3px 10px">Cho AI học tội này rồi phân tích lại</button> <span id="aiKNstat"></span></div>`;
     if (wn.length) h += `<div class="warnbox" style="background:#fdecea;border-color:#e8a29b"><b>Ý kiến AI trái với kết luận về tuổi chịu trách nhiệm hình sự:</b>${wn.map(w => `<div>• ${esc(w)}</div>`).join('')}</div>`;
     if (R2.tnhs && typeof tnhsHTML === 'function') h += `<details><summary class="small">Tuổi chịu trách nhiệm hình sự từng người (phần mềm tính theo Điều 12 BLHS)</summary>${tnhsHTML(R2.tnhs)}</details>`;
     h += `<div class="aians">${mdLite(ans)}</div><div class="warnbox small">Ý kiến của AI để Kiểm sát viên tham khảo; phải tự kiểm tra căn cứ trước khi sử dụng.</div>`;
     $('#aiOut').innerHTML = h; $('#aiQA').classList.remove('hidden');
-    const lb = $('#aiKNlearn'); if (lb) lb.onclick = async () => { lb.disabled = true; const ok = await knRun(knMiss, {silent: true, onStat: s => { const e = $('#aiKNstat'); if (e) e.textContent = s; }}); lb.disabled = false; if (ok) aiRun(); };
+    const rb = $('#aiRedo'); if (rb) rb.onclick = () => { if (confirm('Phân tích lại sẽ thay kết quả đã lưu của vụ việc này (kể cả phần hỏi đáp). Tiếp tục?')) aiRun(true); };
+    for (const m of (FLOW.cache?.chat || [])) {
+      FLOW.msgs.push({role: 'user', text: m.msg}, {role: 'model', text: m.raw});
+      const a = cleanAI(deanonymize(m.raw, LAST.anonMap)); LAST.chat.push({q: m.q}, {a});
+      $('#aiChat').insertAdjacentHTML('beforeend', `<div class="qa-q"><b>Hỏi:</b> ${esc(m.q)}</div><div class="qa-a aians">${mdLite(a)}</div>`);
+    }
+    const lb = $('#aiKNlearn'); if (lb) lb.onclick = async () => { lb.disabled = true; const ok = await knRun(knMiss, {silent: true, onStat: s => { const e = $('#aiKNstat'); if (e) e.textContent = s; }}); lb.disabled = false; if (ok) aiRun(true); };
     st('Xong. Có thể hỏi thêm AI ở ô bên dưới.');
     $('#aiOut').scrollIntoView({behavior: 'smooth'});
   } catch (e) { st(''); $('#aiOut').innerHTML = `<div class="warnbox">Không hỏi được AI: ${esc(e.message)}</div>`; }
@@ -2376,15 +2422,17 @@ async function aiFollow() {
   if (!IDX) buildIndex();
   const seen = new Set(), src = [];
   for (const p of search(q + ' ' + [...keys].join(' '), 120)) { if (seen.has(p.doc)) continue; const d = DOCS.find(x => x.id === p.doc); if (!d || !d.approved) continue; if (keys.size && !(d.toi || []).some(k => keys.has(k)) && !['luat', 'nq', 'anle', 'cv_tand', 'cv_vks'].includes(d.kind)) continue; seen.add(p.doc); const ex = aiQExcerpt(d.text, qt, 1500) || p.text.slice(0, 1200); src.push(`- ${(d.title || d.name).slice(0, 160)}${d.so ? ' (số ' + d.so + ')' : ''} – ${(LOAI_NGUON[d.kind] || LOAI_NGUON.khac).ten}\n  Trích: ${ex.replace(/\n/g, ' ')}`); if (src.length >= 8) break; }
-  const msg = `CÂU HỎI THÊM CỦA KIỂM SÁT VIÊN VỀ VỤ ÁN NÀY: ${qa}\n\n${src.length ? 'NGUỒN TRONG KHO LIÊN QUAN ĐẾN CÂU HỎI (trích):\n' + src.join('\n') + '\n\n' : ''}Yêu cầu: trả lời trực tiếp, cụ thể, chính xác; dựa trên bộ kỹ năng, nguồn trong kho và pháp luật hiện hành; ghi văn bản căn cứ trong ngoặc vuông; nếu chưa đủ căn cứ thì nói rõ cần làm rõ gì; giữ nguyên ký hiệu người; tiếng Việt chuẩn, không dùng ký tự Trung Quốc, không dùng LaTeX.`;
+  const msg = `CÂU HỎI THÊM CỦA KIỂM SÁT VIÊN VỀ VỤ ÁN NÀY: ${qa}\n\n${src.length ? 'NGUỒN TRONG KHO LIÊN QUAN ĐẾN CÂU HỎI (trích):\n' + src.join('\n') + '\n\n' : ''}Yêu cầu: trả lời trực tiếp, cụ thể, chính xác; dựa trên bộ kỹ năng, nguồn trong kho và pháp luật hiện hành; ghi văn bản căn cứ trong ngoặc vuông; nếu chưa đủ căn cứ thì nói rõ cần làm rõ gì; giữ nguyên ký hiệu người.\n${AI_CONSISTENT}\n${AI_FORMAT}`;
   box.insertAdjacentHTML('beforeend', `<div class="qa-q"><b>Hỏi:</b> ${esc(q)}</div><div class="qa-a muted" id="aiPending">AI đang trả lời…</div>`);
   $('#aiQ').value = '';
   try {
+    const nq = aiNormQ(q), old = (FLOW.cache?.chat || []).find(m => aiNormQ(m.q) === nq);
     FLOW.msgs.push({role: 'user', text: msg});
-    const raw = await AI.chat(FLOW.msgs); FLOW.msgs.push({role: 'model', text: raw});
+    const raw = old ? old.raw : await AI.chat(FLOW.msgs); FLOW.msgs.push({role: 'model', text: raw});
+    if (!old && FLOW.cache && FLOW.hash) { FLOW.cache.chat.push({q, msg, raw}); await aiCachePut(FLOW.hash, FLOW.cache); }
     const ans = cleanAI(deanonymize(raw, LAST.anonMap));
     LAST.chat.push({q}, {a: ans});
-    $('#aiPending').outerHTML = `<div class="qa-a aians">${mdLite(ans)}</div>`;
+    $('#aiPending').outerHTML = `<div class="qa-a aians">${old ? '<div class="small muted">(Câu hỏi này đã hỏi trước đây – trả lại đúng câu trả lời đã có)</div>' : ''}${mdLite(ans)}</div>`;
   } catch (e) { FLOW.msgs.pop(); $('#aiPending').outerHTML = `<div class="warnbox">Không hỏi được AI: ${esc(e.message)}</div>`; }
   finally { btn.disabled = false; }
 }
@@ -2395,12 +2443,12 @@ async function aiFeedback() {
   const keys = aiKeys(); if (!keys.length) { alert('Chưa xác định được tội danh để gắn góp ý.'); return; }
   const note = {at: Date.now(), text: anonLine(t)};
   for (const k of keys) { const arr = (await DB.get('meta', 'kn-note:' + k)) || []; arr.push(note); await DB.put('meta', arr, 'kn-note:' + k); }
-  $('#aiFb').value = ''; $('#aiFbMsg').textContent = `Đã ghi nhận. AI sẽ áp dụng góp ý này cho các lần phân tích sau về tội ${keys.map(k => dictByKey(k)?.name || k).join(', ')}.`;
+  $('#aiFb').value = ''; $('#aiFbMsg').textContent = `Đã ghi nhận. AI sẽ áp dụng góp ý này cho các lần phân tích sau về tội ${keys.map(k => dictByKey(k)?.name || k).join(', ')}. Muốn áp dụng ngay cho vụ này, bấm "Phân tích lại".`;
 }
 
 function bindFlow() {
   if (!$('#aiRun')) return;
-  $('#aiRun').onclick = aiRun;
+  $('#aiRun').onclick = () => aiRun(false);
   $('#aiAsk').onclick = aiFollow;
   $('#aiQ').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aiFollow(); } });
   $('#aiShowPrev').onclick = e => { e.preventDefault(); $('#aiPrev').classList.toggle('hidden'); };
