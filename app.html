@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="2.0.0">
+<meta name="app-ver" content="2.0.1">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -81,7 +81,7 @@ ol.tight,ul.tight{margin:4px 0;padding-left:20px}ol.tight li,ul.tight li{margin:
     <div class="muted" style="margin-bottom:14px">Viện kiểm sát nhân dân khu vực 3 - Quảng Trị · Phần mềm chạy offline, không kết nối mạng</div>
     <div id="lockSetup" class="hidden">
       <p class="small">Lần đầu sử dụng: đặt mật khẩu để mã hóa các vụ án được lưu trên máy này. <b>Nếu quên mật khẩu sẽ không mở được các vụ án đã lưu.</b></p>
-      <label>Mật khẩu (tối thiểu 6 ký tự)</label><input type="password" id="pw1">
+      <label>Mật khẩu (tối thiểu 8 ký tự, có cả chữ và số)</label><input type="password" id="pw1">
       <label style="margin-top:8px">Nhập lại mật khẩu</label><input type="password" id="pw2">
       <div style="margin-top:14px"><button class="b" id="btnSetup">Đặt mật khẩu và vào phần mềm</button></div>
     </div>
@@ -1327,9 +1327,10 @@ function bindUI() {
   $('#btnChangePw').onclick = async () => {
     const auth = await DB.get('meta', 'auth'); const oldK = await Crypt.derive($('#cpOld').value, unb64(auth.salt));
     try { await Crypt.dec(auth.ver, oldK); } catch { $('#cpMsg').textContent = 'Mật khẩu hiện tại không đúng'; return; }
-    if ($('#cpNew').value.length < 6) { $('#cpMsg').textContent = 'Mật khẩu mới tối thiểu 6 ký tự'; return; }
+    { const w = pwCheck($('#cpNew').value); if (w) { $('#cpMsg').textContent = w; return; } }
     const salt = crypto.getRandomValues(new Uint8Array(16)); const nk = await Crypt.derive($('#cpNew').value, salt);
     for (const c of await DB.all('cases')) { try { const o = await Crypt.dec(c.data, oldK); c.data = await Crypt.enc(o, nk); await DB.put('cases', c); } catch {} }
+    { const ai = await DB.get('meta', 'aiCfg'); if (ai) { try { await DB.put('meta', await Crypt.enc(await Crypt.dec(ai, oldK), nk), 'aiCfg'); } catch {} } }
     await DB.put('meta', {salt: b64(salt), ver: await Crypt.enc('VKS-KV3-OK', nk)}, 'auth'); Crypt.key = nk; $('#cpOld').value = $('#cpNew').value = ''; $('#cpMsg').textContent = 'Đã đổi mật khẩu và mã hóa lại các vụ án.';
   };
   $('#idleMin').onchange = async () => { const v = Math.max(1, +$('#idleMin').value || 15); IDLE_MIN = v; await DB.put('meta', v, 'idleMin'); };
@@ -1341,7 +1342,15 @@ function bindUI() {
   setInterval(() => { if (Crypt.key && Date.now() - LAST_ACT > IDLE_MIN * 60000) lock(); }, 20000);
 }
 let LAST_ACT = Date.now(), IDLE_MIN = 15;
-function lock() { Crypt.key = null; $('#pw').value = ''; $('#lockMsg').textContent = ''; $('#lock').classList.remove('hidden'); $('#lockLogin').classList.remove('hidden'); $('#lockSetup').classList.add('hidden'); $('#lockLoading').classList.add('hidden'); setTimeout(() => $('#pw').focus(), 50); }
+
+// Mật khẩu: tối thiểu 8 ký tự, có cả chữ và số (mật khẩu ngắn dễ bị dò nếu máy hoặc thư mục dữ liệu bị sao chép)
+function pwCheck(p) {
+  if (p.length < 8) return 'Mật khẩu tối thiểu 8 ký tự';
+  if (!/\p{L}/u.test(p) || !/\d/.test(p)) return 'Mật khẩu phải có cả chữ và số';
+  if (/^(.)\1+$/.test(p) || /^(12345678|password|matkhau)/i.test(p)) return 'Mật khẩu quá dễ đoán';
+  return '';
+}
+function lock() { Crypt.key = null; if (typeof AI === 'object' && AI) AI.cfg = null; const ak = document.getElementById('aiKey'); if (ak) ak.value = ''; $('#pw').value = ''; $('#lockMsg').textContent = ''; $('#lock').classList.remove('hidden'); $('#lockLogin').classList.remove('hidden'); $('#lockSetup').classList.add('hidden'); $('#lockLoading').classList.add('hidden'); setTimeout(() => $('#pw').focus(), 50); }
 // Kho nguồn tích hợp sẵn (thông báo rút kinh nghiệm đã đọc, nhận dạng chữ và gắn thẻ trước)
 async function seedData() {
   if (window.KHO_ENC && typeof khoFromEnc === 'function') { try { const S = await khoFromEnc(); if (S) return S; } catch (e) { console.error('Không giải mã được kho', e); } }
@@ -1376,9 +1385,10 @@ async function start() {
   const auth = await DB.get('meta', 'auth'); $('#lockLoading').classList.add('hidden');
   if (!auth) {
     $('#lockSetup').classList.remove('hidden'); $('#pw1').focus();
-    $('#btnSetup').onclick = async () => { const a = $('#pw1').value, b = $('#pw2').value; if (a.length < 6) return alert('Mật khẩu tối thiểu 6 ký tự'); if (a !== b) return alert('Hai lần nhập không khớp'); const salt = crypto.getRandomValues(new Uint8Array(16)); const k = await Crypt.derive(a, salt); await DB.put('meta', {salt: b64(salt), ver: await Crypt.enc('VKS-KV3-OK', k)}, 'auth'); Crypt.key = k; $('#lock').classList.add('hidden'); LAST_ACT = Date.now(); };
+    $('#btnSetup').onclick = async () => { const a = $('#pw1').value, b = $('#pw2').value; { const w = pwCheck(a); if (w) return alert(w); } if (a !== b) return alert('Hai lần nhập không khớp'); const salt = crypto.getRandomValues(new Uint8Array(16)); const k = await Crypt.derive(a, salt); await DB.put('meta', {salt: b64(salt), ver: await Crypt.enc('VKS-KV3-OK', k)}, 'auth'); Crypt.key = k; $('#lock').classList.add('hidden'); LAST_ACT = Date.now(); };
   } else lock();
-  const tryLogin = async () => { const a = await DB.get('meta', 'auth'); const k = await Crypt.derive($('#pw').value, unb64(a.salt)); try { await Crypt.dec(a.ver, k); Crypt.key = k; $('#lock').classList.add('hidden'); LAST_ACT = Date.now(); } catch { $('#lockMsg').textContent = 'Sai mật khẩu'; } };
+  let FAILS = 0, WAIT_UNTIL = 0;
+  const tryLogin = async () => { if (Date.now() < WAIT_UNTIL) { $('#lockMsg').textContent = 'Nhập sai nhiều lần, chờ ' + Math.ceil((WAIT_UNTIL - Date.now()) / 1000) + ' giây rồi thử lại'; return; } const a = await DB.get('meta', 'auth'); const k = await Crypt.derive($('#pw').value, unb64(a.salt)); try { await Crypt.dec(a.ver, k); Crypt.key = k; FAILS = 0; $('#lock').classList.add('hidden'); LAST_ACT = Date.now(); } catch { FAILS++; $('#pw').value = ''; const w = FAILS >= 3 ? Math.min(300, 5 * 2 ** (FAILS - 3)) : 0; WAIT_UNTIL = Date.now() + w * 1000; $('#lockMsg').textContent = 'Sai mật khẩu' + (w ? ` (lần ${FAILS}) – chờ ${w} giây` : ''); } };
   $('#btnLogin').onclick = tryLogin; $('#pw').onkeydown = e => { if (e.key === 'Enter') tryLogin(); };
 }
 window.addEventListener('DOMContentLoaded', () => start().catch(e => { $('#lockLoading').textContent = 'Lỗi khởi động: ' + e.message; }));
