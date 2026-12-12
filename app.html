@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="2.1.1">
+<meta name="app-ver" content="2.1.2">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -1331,7 +1331,7 @@ function bindUI() {
     { const w = pwCheck($('#cpNew').value); if (w) { $('#cpMsg').textContent = w; return; } }
     const salt = crypto.getRandomValues(new Uint8Array(16)); const nk = await Crypt.derive($('#cpNew').value, salt);
     for (const c of await DB.all('cases')) { try { const o = await Crypt.dec(c.data, oldK); c.data = await Crypt.enc(o, nk); await DB.put('cases', c); } catch {} }
-    { const ai = await DB.get('meta', 'aiCfg'); if (ai) { try { await DB.put('meta', await Crypt.enc(await Crypt.dec(ai, oldK), nk), 'aiCfg'); } catch {} } }
+    { const ai = await DB.get('meta', 'aiCfg'); if (ai) { try { const e = await Crypt.enc(await Crypt.dec(ai, oldK), nk); await DB.put('meta', e, 'aiCfg'); try { localStorage.setItem('kv3-aiCfg', JSON.stringify(e)); } catch {} } catch {} } }
     { const ac = await DB.get('meta', 'aicache'); if (ac) { try { await DB.put('meta', await Crypt.enc(await Crypt.dec(ac, oldK), nk), 'aicache'); } catch {} } }
     await DB.put('meta', {salt: b64(salt), ver: await Crypt.enc('VKS-KV3-OK', nk)}, 'auth'); Crypt.key = nk; $('#cpOld').value = $('#cpNew').value = ''; $('#cpMsg').textContent = 'Đã đổi mật khẩu và mã hóa lại các vụ án.';
   };
@@ -1380,6 +1380,7 @@ async function loadSeed() {
 async function start() {
   await DB.open();
   const lawDicts = await DB.get('meta', 'lawDicts'); buildDict(lawDicts || {});
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch {}
   IDLE_MIN = (await DB.get('meta', 'idleMin')) || 15; $('#idleMin').value = IDLE_MIN;
   DOCS = await DB.all('docs');
   try { await loadSeed(); } catch (e) { console.error(e); }
@@ -1957,8 +1958,25 @@ async function khoFromEnc() {
 
 const AI = {
   cfg: null,
-  async load() { if (this.cfg) return this.cfg; const enc = await DB.get('meta', 'aiCfg'); let c = {provider: 'gemini', model: '', key: ''}; if (enc && Crypt.key) { try { c = await Crypt.dec(enc); } catch {} } this.cfg = c; return c; },
-  async save(c) { this.cfg = c; await DB.put('meta', await Crypt.enc(c), 'aiCfg'); },
+  // Khóa API mã hóa bằng mật khẩu đăng nhập, lưu 2 nơi (IndexedDB + localStorage dự phòng).
+  // Chỉ đọc khi đã đăng nhập; không ghi nhớ kết quả rỗng – tránh "mất khóa" khi phần mềm tự khóa màn hình.
+  async load() {
+    if (this.cfg && this.cfg.key) return this.cfg;
+    const def = {provider: 'gemini', model: '', key: ''};
+    if (!Crypt.key) return def;
+    const enc = await DB.get('meta', 'aiCfg'); let bak = null;
+    try { bak = JSON.parse(localStorage.getItem('kv3-aiCfg') || 'null'); } catch {}
+    let got = null;
+    for (const e of [enc, bak]) { if (!e) continue; try { const c = await Crypt.dec(e); if (c && c.key) { got = c; if (e === bak) await DB.put('meta', bak, 'aiCfg'); break; } if (c && !got) got = c; } catch {} }
+    if (got) this.cfg = got;
+    return got || def;
+  },
+  async save(c, force) {
+    if (!Crypt.key) throw new Error('Phần mềm đang khóa, hãy đăng nhập lại.');
+    if (!force && !c.key) { const old = await this.load(); if (old.key) c = Object.assign({}, c, {key: old.key}); }
+    this.cfg = c; const e = await Crypt.enc(c); await DB.put('meta', e, 'aiCfg');
+    try { if (c.key) localStorage.setItem('kv3-aiCfg', JSON.stringify(e)); else if (force) localStorage.removeItem('kv3-aiCfg'); } catch {}
+  },
   model(c) { return c.model || (c.provider === 'claude' ? 'claude-sonnet-5-5' : 'gemini-3.5-flash'); },
   async ask(prompt, opt) { return this.chat([{role: 'user', text: prompt}], opt); },
   async chat(msgs, opt = {}) {
@@ -2124,7 +2142,7 @@ function bindAI() {
   const fill = async () => { const c = await AI.load(); $('#aiProv').value = c.provider || 'gemini'; $('#aiModel').value = c.model || ''; $('#aiKey').value = c.key ? '••••••••' + c.key.slice(-4) : ''; };
   document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { if (Crypt.key && b.dataset.t === 'caidat') fill(); }));
   s.onclick = async () => { const c = await AI.load(); const k = $('#aiKey').value.trim(); const nc = {provider: $('#aiProv').value, model: $('#aiModel').value.trim(), key: k.startsWith('••••') ? c.key : k}; await AI.save(nc); $('#aiMsg').textContent = nc.key ? 'Đã lưu (khóa API được mã hóa bằng mật khẩu của bạn).' : 'Đã lưu. Chưa có khóa API.'; fill(); };
-  $('#aiDel').onclick = async () => { await AI.save({provider: 'gemini', model: '', key: ''}); $('#aiMsg').textContent = 'Đã xóa khóa API khỏi máy.'; fill(); };
+  $('#aiDel').onclick = async () => { if (!confirm('Xóa khóa API khỏi máy này?')) return; await AI.save({provider: 'gemini', model: '', key: ''}, true); $('#aiMsg').textContent = 'Đã xóa khóa API khỏi máy.'; fill(); };
   if (typeof bindFlow === 'function') bindFlow();
 }
 
