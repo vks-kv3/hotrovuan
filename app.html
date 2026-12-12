@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta name="app-ver" content="2.1.0">
+<meta name="app-ver" content="2.1.1">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file: 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data: https://generativelanguage.googleapis.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEbklEQVRYhbVXXUwUVxTeR8HunZ2l7rAwu76ZukJbKT+iYjS6dk1sH4gK1kjbh7ZqQmhCFH9iMBK1LxC0NY1NtEg1TZr2wciuisuPe2dnFaFULU1N9MGVTZuqMCPxEY85d3/YZXd+QHuTk+zOnL9773e+c8ZimceKDTvzp2S+VJWs1ShTYb4EZDHP8n8uNWStUih3UpG4MYVyL1WJg3TBZ+ydRDoVmVS+scBKmFSolPSzICEOHp21w919Atz+ohDkrU4m+Buf4TvUSSQkP6f86nkHjg078xWJ68adPfHzMLJLgKtlLri8xK0rqDOyW4AnAT5xKqQLfc0p+AvZXqxS7jbu5u5eAfwl+kFzCdrcaxESJ0L+mAjbFpsK/uwG71IoiU0Ebex49YL0ry2GvrXFujpSbRE867UB+nx60y7qBgdZzFMpN4QG/etEw13eaXbAnWbBUA99oU+Vkt//uSYs1ExAwTsPcRA22HlSYhftTMzo4kmgb8RE7uAyqUTQ4J2bcXh9pQgqjSP++irj00JhmMASptYVWQmolPQhcgPvGiMdZbRRSHHAaGOhKZtAqTteHRIZzAweslahIyw1syh/3FWQSiDaVWDaDkuU8USYVMwcPzJciDNV5yjXysUU4SQJqrfSnC3GYFigpCMdfGPRswVZdxz90Z5Bt/OR8W47BFdnYiSKjEnJPRacMR7lppFKZ2fb844bRpsEUG7Y5hwYdzl2yAE9S11aYJxmDWyK8svQAPlc69gGfcXw72+86eD/XeIhtFmboIa/LGR6zyNvLbWoYetK/GPEelgd948tMgz+sPNtuPK+Ph7kbUUJfWv1TALbikyBKHpOGxf4zoyPjASmTFxB+ilMDmjjYXLQBoH3jKsh4wpAFvO0QDhbbjXEDfXk1k5jGk+BcMCyIFWGOEwYGeL9JgNhtxz6tBAinzjjjSYNA2auMVWGuNgYZUBEgRI3TPYnavuCHYI1M7XdWy0yNmTX0MeBv9QUEbWz4CwBmVQyKt6tfQ2ReidrPn+1OsDvceXkDGxk6DxSpw3okT0JKpZIeSoBXColQb1mNHbYwVqq0fGGPi6CPw84dJuRKpGBjOC4sDlgq0SA5DL2LzPH9Xq6yXasUO4DS66lSKQrfSA56fFAY2n1a8kpjydzIKHknMXsSLZhuQ9cFXUZ8tX+DlhS0wBNrd/B162nofno9+Db0QLfnP4ZamqbsvTRR/pIZjghP71pFxVKxrHMfGuyE6jbdRTOXLgMLcd+gL8fROFIx3nYtHM/dP/aC97te7P0P6zxJYfSccOhdNZYPlS73ZvlcHFVPfQEI+BZ9zm0df4Ex7+9CA1NJ6D9zC/w0WeHsvTRh0rJ6ATl3Za5rNiwM7/tYJm8dccG2FLvhc3rN8LGch94l+sL6qDuljovoG3bwTLptb4bFYmU47yY7PE4TCCakc+xqaDgb3zGBo3kpERJUBPt80okjGVKOpBCkcdzfJxOx9+R9iySedMLmwh+kuN4jcI+z5ONZY7rFQndvt/MMSf3AAAAAElFTkSuQmCC">
@@ -1975,11 +1975,12 @@ const AI = {
     const queue = [this.model(c), 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
     for (let qi = 0; qi < queue.length; qi++) {
       const m = queue[qi]; if (tried.includes(m)) continue; tried.push(m);
-      for (let attempt = 0; attempt < 2; attempt++) {
-        if (this.onStatus) this.onStatus(attempt ? `Máy chủ đang bận, thử lại lần ${attempt + 1} (${m})…` : `Đang hỏi ${m}…`);
+      const waits = [3000, 8000, 15000];
+      for (let attempt = 0; attempt <= waits.length; attempt++) {
+        if (this.onStatus) this.onStatus(attempt ? `Máy chủ Google đang quá tải, tự thử lại lần ${attempt + 1}/${waits.length + 1} (${m})… Không cần bấm gì, vui lòng chờ.` : `Đang hỏi ${m}…`);
         const {r, j} = await call(m); last = {r, j, m};
         if (r.ok) { return (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('\n'); }
-        if (busy(r, j)) { await wait([2000, 4000][attempt]); continue; }
+        if (busy(r, j)) { if (attempt < waits.length) await wait(waits[attempt]); continue; }
         // mô hình bị ngừng: Google thường gợi ý mô hình thay thế trong thông báo lỗi
         const sug = ((j.error?.message || '').match(/use (?:models\/)?(gemini-[\w.\-]+)/i) || [])[1];
         if (sug && !tried.includes(sug)) { queue.splice(qi + 1, 0, sug); if (!c.model || c.model === m) { c.model = sug; await this.save(c); } }
@@ -1988,7 +1989,7 @@ const AI = {
       }
     }
     const msg = last?.j?.error?.message || ('Lỗi ' + (last?.r?.status || ''));
-    throw new Error(busy(last.r, last.j) ? 'Máy chủ Gemini đang quá tải (đã thử lại nhiều lần và đổi mô hình). Vui lòng thử lại sau ít phút. Chi tiết: ' + msg : msg);
+    throw new Error(busy(last.r, last.j) ? 'Máy chủ Gemini đang quá tải (đã tự thử lại nhiều lần và đổi sang các mô hình khác). Vui lòng thử lại sau 5–10 phút, hoặc vào thẻ "Sao lưu & cài đặt" → "Hỏi AI" chuyển sang Claude nếu có khóa. Chi tiết: ' + msg : msg);
 
   },
 };
